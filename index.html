@@ -1978,6 +1978,243 @@
     .mapc-map-wrap{ height: 60vh; min-height: 360px; }
     .mapc-list-wrap{ height:auto; max-height: 320px; min-height:0; }
   }
+
+  /* ===== Pedidos: Roteiro de entrega (estilos isolados com prefixo rot-) ===== */
+  #view-roteiro-entrega [hidden]{ display:none !important; }
+
+  .rot-tabs{ display:flex; gap:10px; margin-bottom:18px; flex-wrap:wrap; }
+  .rot-tab{
+    display:inline-flex; align-items:center; gap:8px;
+    padding: 11px 18px; border-radius: 12px;
+    border: 1px solid var(--line-strong); background: var(--cream);
+    color: var(--coffee-soft); font-family:'Inter',sans-serif; font-size:13.5px; font-weight:500;
+    cursor:pointer; transition: all .15s ease;
+  }
+  .rot-tab .ti{ font-size:17px; }
+  .rot-tab:hover{ border-color: var(--rose-deep); color: var(--coffee); }
+  .rot-tab.is-active{ background: var(--rose-pale); border-color: var(--rose-deep); color: var(--rose-deep); }
+  .rot-tab-count{
+    font-size:11px; font-weight:600; background: var(--paper); color: var(--rose-deep);
+    border-radius: 20px; padding: 1px 8px; border:1px solid var(--rose-soft);
+  }
+
+  .rot-banner{
+    display:flex; align-items:flex-start; gap:10px;
+    background: var(--gold-soft); color:#7A5A22; border:1px solid #E3CE9A;
+    border-radius: 12px; padding: 11px 14px; font-size:12.5px; line-height:1.45; margin-bottom:14px;
+  }
+  .rot-banner .ti{ font-size:17px; flex-shrink:0; margin-top:1px; }
+  .rot-banner.is-info{ background:#E0F2FE; color:#0369A1; border-color:#BAE6FD; }
+  .rot-banner.is-error{ background:#FBEDEC; color:#A33A3A; border-color:#F1C9C5; }
+  .rot-banner b{ font-weight:600; }
+
+  /* Painel de geração */
+  .rot-gen{
+    background: var(--paper); border:1px solid var(--line); border-radius:14px;
+    padding: 18px 20px; margin-bottom:16px;
+  }
+  .rot-gen-head{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+  .rot-gen-ico{
+    width:38px; height:38px; border-radius:11px; background: var(--rose-pale); color: var(--rose);
+    display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0;
+  }
+  .rot-gen-title{ font-family:'Fraunces',serif; font-weight:500; font-size:17px; color: var(--coffee); margin:0; }
+  .rot-gen-sub{ font-size:12.5px; color: var(--coffee-soft); margin-top:2px; }
+  .rot-gen-row{ display:flex; align-items:flex-end; gap:14px; flex-wrap:wrap; }
+  .rot-field{ display:flex; flex-direction:column; gap:6px; flex:1; min-width:260px; }
+  .rot-field label{ font-size:12px; font-weight:500; color: var(--coffee-soft); }
+  .rot-input{
+    width:100%; font-family:'Inter',sans-serif; font-size:13.5px; color: var(--coffee);
+    background: var(--cream); border:1px solid var(--line-strong); border-radius:10px;
+    padding: 10px 12px; outline:none;
+  }
+  .rot-input:focus{ border-color: var(--rose-deep); background: var(--paper); }
+  .rot-checks{ display:flex; flex-direction:column; gap:7px; padding-bottom:2px; }
+  .rot-check{ display:flex; align-items:center; gap:8px; font-size:12.5px; color: var(--coffee-soft); cursor:pointer; user-select:none; }
+  .rot-check input{ accent-color: var(--rose); width:15px; height:15px; margin:0; }
+  .rot-gen-status{ margin-top:12px; font-size:12.5px; color: var(--coffee-soft); display:flex; align-items:center; gap:8px; min-height:18px; }
+  .rot-gen-status.is-error{ color:#A33A3A; }
+  .rot-spin{ animation: cds-spin .7s linear infinite; }
+  #rot-gerar:disabled, .rot-btn:disabled, .rot-btn-primary:disabled{ opacity:.55; cursor:not-allowed; }
+
+  .rot-empty{
+    background: var(--paper); border:1px solid var(--line); border-radius:14px;
+    padding: 56px 20px; text-align:center; color: var(--coffee-faint);
+  }
+  .rot-empty .ti{ font-size:30px; display:block; margin-bottom:10px; }
+  .rot-empty p{ margin:0; font-size:13px; line-height:1.5; }
+
+  /* Botões */
+  .rot-btn, .rot-btn-primary, .rot-btn-danger{
+    display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    border-radius:10px; padding: 10px 16px;
+    font-family:'Inter',sans-serif; font-size:13px; font-weight:500;
+    cursor:pointer; transition: background .15s ease; white-space:nowrap;
+  }
+  .rot-btn{ background: var(--paper); border:1px solid var(--line-strong); color: var(--coffee); }
+  .rot-btn:hover:not(:disabled){ background: var(--rose-pale); }
+  .rot-btn .ti{ font-size:15px; color: var(--rose-deep); }
+  .rot-btn-primary{ background: var(--rose-deep); border:1px solid var(--rose-deep); color:#fff; }
+  .rot-btn-primary:hover:not(:disabled){ background:#531313; }
+  .rot-btn-primary .ti{ font-size:15px; }
+  .rot-btn-danger{ background: var(--paper); border:1px solid #F1C9C5; color:#A33A3A; }
+  .rot-btn-danger:hover:not(:disabled){ background:#FBEDEC; }
+  .rot-btn-danger .ti{ font-size:15px; }
+  .rot-btn-go{ background:#2E6E44; border:1px solid #2E6E44; color:#fff; }
+  .rot-btn-go:hover:not(:disabled){ background:#245A37; }
+
+  /* Pílulas de status */
+  .rot-pill{
+    display:inline-block; font-size:11px; font-weight:600; padding:3px 10px; border-radius:20px;
+    border:1px solid; white-space:nowrap;
+  }
+  .rot-pill.is-rascunho{ background: var(--cream-deep); color: var(--coffee-soft); border-color: var(--line-strong); }
+  .rot-pill.is-salva{ background: var(--gold-soft); color:#7A5A22; border-color:#E3CE9A; }
+  .rot-pill.is-andamento{ background:#E0F2FE; color:#0369A1; border-color:#BAE6FD; }
+  .rot-pill.is-concluida{ background:#EAF1EC; color:#2E6E44; border-color:#BEE6CC; }
+
+  /* Lista de rotas salvas */
+  .rot-list-toolbar{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:16px; }
+  .rot-list-toolbar .rot-search{ position:relative; flex:1; min-width:220px; max-width:340px; }
+  .rot-list-toolbar .rot-search .ti{ position:absolute; left:12px; top:50%; transform:translateY(-50%); color: var(--coffee-faint); font-size:16px; }
+  .rot-list-toolbar .rot-search input{ padding-left:36px; }
+  .rot-chips{ display:flex; gap:8px; flex-wrap:wrap; }
+  .rot-chip{
+    font-family:'Inter',sans-serif; font-size:12.5px; font-weight:500;
+    padding: 8px 14px; border-radius: 20px; border:1px solid var(--line-strong);
+    background: var(--paper); color: var(--coffee-soft); cursor:pointer; transition: all .15s ease;
+  }
+  .rot-chip:hover{ border-color: var(--rose-deep); color: var(--coffee); }
+  .rot-chip.is-active{ background: var(--rose-pale); border-color: var(--rose-deep); color: var(--rose-deep); }
+
+  .rot-grid{ display:grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap:14px; }
+  .rot-card{
+    background: var(--paper); border:1px solid var(--line); border-radius:14px;
+    padding: 16px 18px; cursor:pointer; transition: border-color .15s ease, box-shadow .15s ease;
+    display:flex; flex-direction:column; gap:10px;
+  }
+  .rot-card:hover{ border-color: var(--rose-soft); box-shadow: 0 4px 16px rgba(62,46,42,.07); }
+  .rot-card-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+  .rot-card-name{ font-family:'Fraunces',serif; font-size:16px; font-weight:500; color: var(--coffee); line-height:1.25; }
+  .rot-card-meta{ font-size:11.5px; color: var(--coffee-faint); line-height:1.5; }
+  .rot-card-stats{ display:flex; gap:14px; flex-wrap:wrap; font-size:12.5px; color: var(--coffee-soft); }
+  .rot-card-stats span{ display:inline-flex; align-items:center; gap:5px; }
+  .rot-card-stats .ti{ font-size:14px; color: var(--rose); }
+  .rot-card-clients{ font-size:12px; color: var(--coffee-soft); line-height:1.5; border-top:1px solid var(--line); padding-top:10px; }
+  .rot-card-actions{ display:flex; gap:6px; justify-content:flex-end; margin-top:auto; }
+  .rot-ibtn{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:32px; height:32px; border-radius:9px; border:1px solid transparent; background:transparent;
+    color: var(--coffee-soft); cursor:pointer; font-size:16px; transition: all .12s ease;
+  }
+  .rot-ibtn:hover:not(:disabled){ background: var(--cream-deep); color: var(--coffee); }
+  .rot-ibtn.is-del:hover{ background:#FBEDEC; color:#A33A3A; border-color:#F1C9C5; }
+  .rot-ibtn:disabled{ opacity:.3; cursor:default; }
+
+  /* Visualizador da rota */
+  .rot-head{
+    background: var(--paper); border:1px solid var(--line); border-radius:14px;
+    padding: 16px 20px; margin-bottom:14px; display:flex; flex-direction:column; gap:12px;
+  }
+  .rot-head-main{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .rot-title{ font-family:'Fraunces',serif; font-weight:500; font-size:20px; margin:0; color: var(--coffee); }
+  .rot-name-input{ max-width:340px; font-family:'Fraunces',serif; font-size:17px; font-weight:500; }
+  .rot-meta{ display:flex; gap:18px; flex-wrap:wrap; font-size:12.5px; color: var(--coffee-soft); }
+  .rot-meta span{ display:inline-flex; align-items:center; gap:6px; }
+  .rot-meta .ti{ font-size:15px; color: var(--rose); }
+  .rot-actions{ display:flex; gap:8px; flex-wrap:wrap; }
+  .rot-actions .rot-spacer{ flex:1; }
+
+  .rot-layout{ display:grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap:16px; align-items:start; }
+  .rot-stops{ display:flex; flex-direction:column; gap:10px; }
+  .rot-map-wrap{
+    position:sticky; top:12px;
+    background: var(--paper); border:1px solid var(--line); border-radius:14px; overflow:hidden;
+    height: calc(100vh - 150px); min-height: 420px;
+  }
+  #rot-map{ position:absolute; inset:0; font-family:'Inter',sans-serif; background: var(--cream-deep); }
+
+  .rot-point{
+    display:flex; align-items:center; gap:10px; font-size:12.5px; color: var(--coffee-soft);
+    background: var(--gold-soft); border:1px solid #E3CE9A; border-radius:12px; padding:10px 14px;
+  }
+  .rot-point .ti{ font-size:17px; color:#7A5A22; }
+  .rot-point b{ color: var(--coffee); font-weight:600; }
+
+  .rot-stop{
+    display:flex; gap:12px; background: var(--paper); border:1px solid var(--line);
+    border-radius:14px; padding:14px 16px; transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .rot-stop.is-focus{ border-color: var(--rose); box-shadow: 0 0 0 3px var(--rose-pale); }
+  .rot-stop.is-entregue{ background:#F6FAF7; border-color:#BEE6CC; }
+  .rot-stop-num{
+    width:30px; height:30px; border-radius:50%; flex-shrink:0;
+    background: var(--rose); color:#fff; font-size:13px; font-weight:600;
+    display:flex; align-items:center; justify-content:center; cursor:pointer;
+  }
+  .rot-stop.is-entregue .rot-stop-num{ background:#2E6E44; }
+  .rot-stop.is-nao-loc .rot-stop-num{ background: var(--coffee-faint); }
+  .rot-stop-body{ flex:1; min-width:0; display:flex; flex-direction:column; gap:9px; }
+  .rot-stop-top{ display:flex; justify-content:space-between; gap:10px; align-items:flex-start; }
+  .rot-stop-name{ font-size:14.5px; font-weight:600; color: var(--coffee); line-height:1.3; }
+  .rot-stop-tags{ display:flex; gap:6px; flex-wrap:wrap; margin-top:5px; }
+  .rot-tag{
+    font-size:11px; font-weight:600; padding:2px 8px; border-radius:20px; white-space:nowrap;
+    background: var(--rose-pale); color: var(--rose-deep);
+  }
+  .rot-tag.is-ped{ background: var(--cream-deep); color: var(--coffee-soft); }
+  .rot-tag.is-warn{ background: var(--gold-soft); color:#7A5A22; }
+  .rot-tag.is-bad{ background:#FBEDEC; color:#A33A3A; }
+  .rot-stop-tools{ display:flex; align-items:center; gap:2px; flex-shrink:0; }
+  .rot-done{
+    display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:500;
+    color:#2E6E44; cursor:pointer; user-select:none; padding:4px 8px; border-radius:8px;
+  }
+  .rot-done input{ accent-color:#2E6E44; width:16px; height:16px; margin:0; cursor:pointer; }
+  .rot-stop-addr{ font-size:12.5px; color: var(--coffee-soft); line-height:1.45; display:flex; gap:7px; }
+  .rot-stop-addr .ti{ font-size:15px; color: var(--rose); flex-shrink:0; margin-top:1px; }
+  .rot-stop-obs{ font-size:12px; color:#7A5A22; background: var(--gold-soft); border-radius:8px; padding:5px 9px; }
+  .rot-stop-items{
+    background: var(--cream); border-radius:10px; padding:9px 12px;
+    font-size:12.5px; color: var(--coffee);
+  }
+  .rot-stop-items-title{ font-size:10.5px; font-weight:600; letter-spacing:.4px; text-transform:uppercase; color: var(--coffee-faint); margin-bottom:5px; }
+  .rot-stop-items ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:3px; }
+  .rot-stop-items li{ display:flex; justify-content:space-between; gap:10px; }
+  .rot-stop-items li span:last-child{ color: var(--coffee-soft); white-space:nowrap; }
+  .rot-stop-foot{
+    display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+    font-size:12.5px; color: var(--coffee-soft);
+  }
+  .rot-stop-foot b{ color: var(--coffee); font-weight:600; }
+  .rot-stop-total{ font-size:15px; font-weight:600; color: var(--coffee); }
+
+  .rot-add{
+    display:flex; gap:8px; flex-wrap:wrap; align-items:center;
+    background: var(--paper); border:1px dashed var(--line-strong); border-radius:14px; padding:12px 14px;
+  }
+  .rot-add select{ flex:1; min-width:200px; }
+  .rot-add-hint{ font-size:12.5px; color: var(--coffee-faint); }
+
+  .rot-pin{
+    width:28px; height:28px; border-radius:50%;
+    background: var(--rose); color:#fff; border:2px solid var(--paper);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Inter',sans-serif; font-size:12px; font-weight:600;
+    box-shadow: 0 2px 6px rgba(62,46,42,.35);
+  }
+  .rot-pin.is-done{ background:#2E6E44; }
+  .rot-pin.is-origin{ background: var(--gold); border-radius:8px; }
+  .rot-pin.is-origin .ti{ font-size:15px; }
+
+  @media (max-width: 900px){
+    .rot-layout{ grid-template-columns: 1fr; }
+    .rot-map-wrap{ position:relative; top:0; height:55vh; min-height:320px; order:-1; }
+    .rot-actions .rot-btn, .rot-actions .rot-btn-primary, .rot-actions .rot-btn-danger{ flex:1 1 auto; }
+    .rot-actions .rot-spacer{ display:none; }
+    .rot-grid{ grid-template-columns: 1fr; }
+    .rot-gen-row .rot-btn-primary{ width:100%; }
+  }
 </style>
 </head>
 <body>
@@ -2017,6 +2254,11 @@
           <span class="dot"></span>
           <i class="icon ti ti-truck-delivery"></i>
           <span>Status dos pedidos</span>
+        </div>
+        <div class="nav-item" data-page="roteiro-entrega">
+          <span class="dot"></span>
+          <i class="icon ti ti-route"></i>
+          <span>Roteiro de entrega</span>
         </div>
         <div class="nav-item" data-page="relatorios">
           <span class="dot"></span>
@@ -2657,6 +2899,81 @@
           </div>
         </div>
       </div>
+      <!-- ===== VIEW: Roteiro de entrega ===== -->
+      <div class="view" id="view-roteiro-entrega">
+        <div class="rot-tabs" role="tablist">
+          <button type="button" class="rot-tab is-active" data-rot-tab="nova"><i class="ti ti-route" aria-hidden="true"></i>Nova rota</button>
+          <button type="button" class="rot-tab" data-rot-tab="salvas"><i class="ti ti-list-details" aria-hidden="true"></i>Rotas salvas <span class="rot-tab-count" id="rot-count">0</span></button>
+        </div>
+
+        <div class="rot-banner is-error" id="rot-store-warn" hidden></div>
+
+        <!-- Nova rota -->
+        <section id="rot-pane-nova">
+          <div class="rot-gen">
+            <div class="rot-gen-head">
+              <div class="rot-gen-ico"><i class="ti ti-truck-delivery" aria-hidden="true"></i></div>
+              <div>
+                <h3 class="rot-gen-title">Gerar rota de entrega</h3>
+                <div class="rot-gen-sub" id="rot-pend">Verificando pedidos em entrega…</div>
+              </div>
+            </div>
+            <div class="rot-gen-row">
+              <div class="rot-field">
+                <label for="rot-origem">Ponto de partida (fixo)</label>
+                <input type="text" class="rot-input" id="rot-origem" readonly style="cursor:default;background:var(--cream-deep);" value="Casa do Suspiro — R. Avelino Faria de Souza Franco, 858 - Vila Nova Aparecida, Mogi das Cruzes - SP, 08830-290">
+              </div>
+              <div class="rot-checks">
+                <label class="rot-check"><input type="checkbox" id="rot-voltar"><span>Voltar ao ponto de partida</span></label>
+                <label class="rot-check"><input type="checkbox" id="rot-incluir-ativas"><span>Incluir pedidos que já estão em rota salva</span></label>
+              </div>
+              <button type="button" class="rot-btn-primary" id="rot-gerar"><i class="ti ti-route" aria-hidden="true"></i>Gerar rota</button>
+            </div>
+            <div class="rot-gen-status" id="rot-gen-status"></div>
+          </div>
+
+          <div class="rot-banner" id="rot-stale" hidden>
+            <i class="ti ti-alert-triangle" aria-hidden="true"></i>
+            <span id="rot-stale-text"></span>
+          </div>
+
+          <div class="rot-empty" id="rot-nova-vazio">
+            <i class="ti ti-map-route" aria-hidden="true"></i>
+            <p>Coloque os pedidos no status <b>“Em entrega”</b> e clique em <b>Gerar rota</b><br>para ver o menor caminho entre os clientes.</p>
+          </div>
+        </section>
+
+        <!-- Rotas salvas -->
+        <section id="rot-pane-salvas" hidden>
+          <div class="rot-list-toolbar">
+            <div class="rot-search">
+              <i class="ti ti-search" aria-hidden="true"></i>
+              <input type="text" class="rot-input" id="rot-busca" placeholder="Buscar rota ou cliente...">
+            </div>
+            <div class="rot-chips" id="rot-chips">
+              <button type="button" class="rot-chip is-active" data-rot-filtro="todas">Todas</button>
+              <button type="button" class="rot-chip" data-rot-filtro="salva">Salvas</button>
+              <button type="button" class="rot-chip" data-rot-filtro="em_andamento">Em andamento</button>
+              <button type="button" class="rot-chip" data-rot-filtro="concluida">Concluídas</button>
+            </div>
+          </div>
+          <div class="rot-grid" id="rot-list"></div>
+          <div class="rot-empty" id="rot-list-vazio" hidden>
+            <i class="ti ti-route-off" aria-hidden="true"></i>
+            <p id="rot-list-vazio-txt">Nenhuma rota salva ainda.</p>
+          </div>
+        </section>
+
+        <!-- Visualizador (rota gerada ou rota salva aberta) -->
+        <section id="rot-viewer" hidden>
+          <div class="rot-head" id="rot-head"></div>
+          <div class="rot-layout">
+            <div class="rot-stops" id="rot-stops"></div>
+            <div class="rot-map-wrap"><div id="rot-map"></div></div>
+          </div>
+        </section>
+      </div>
+
       <!-- ===== VIEW: Relatórios ===== -->
       <div class="view" id="view-relatorios">
         <div class="rel-period-bar">
@@ -3157,6 +3474,7 @@
     'novo-pedido': { title: 'Novo pedido', eyebrow: 'Pedidos' },
     'pedidos': { title: 'Pedidos', eyebrow: 'Pedidos' },
     'status-pedidos': { title: 'Status dos pedidos', eyebrow: 'Pedidos' },
+    'roteiro-entrega': { title: 'Roteiro de entrega', eyebrow: 'Pedidos' },
     'relatorios': { title: 'Relatórios', eyebrow: 'Pedidos' },
     'cadastrar-cliente': { title: 'Cadastrar cliente', eyebrow: 'Clientes' },
     'clientes': { title: 'Clientes', eyebrow: 'Clientes' },
@@ -6187,7 +6505,7 @@
   var userMoved = false;
   var running = false;
   var lastSig = '';
-  var CACHE_KEY = 'crm_mapa_geocache_v1';
+  var CACHE_KEY = 'crm_mapa_geocache_v2';
   var cache = {};
   try { cache = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}') || {}; } catch(e){ cache = {}; }
   function saveCache(){ try { localStorage.setItem(CACHE_KEY, JSON.stringify(cache)); } catch(e){} }
@@ -6219,6 +6537,42 @@
     var espera = Math.max(0, 1100 - (Date.now() - lastCall));
     return new Promise(function(r){ setTimeout(function(){ lastCall = Date.now(); r(); }, espera); });
   }
+  /* ---- Geocodificação melhorada: consulta estruturada, validação de cidade/UF e correção via CEP ---- */
+  var UF_NOMES = {AC:'Acre',AL:'Alagoas',AP:'Amapá',AM:'Amazonas',BA:'Bahia',CE:'Ceará',DF:'Distrito Federal',ES:'Espírito Santo',GO:'Goiás',MA:'Maranhão',MT:'Mato Grosso',MS:'Mato Grosso do Sul',MG:'Minas Gerais',PA:'Pará',PB:'Paraíba',PR:'Paraná',PE:'Pernambuco',PI:'Piauí',RJ:'Rio de Janeiro',RN:'Rio Grande do Norte',RS:'Rio Grande do Sul',RO:'Rondônia',RR:'Roraima',SC:'Santa Catarina',SP:'São Paulo',SE:'Sergipe',TO:'Tocantins'};
+  function semAcento(t){ return (t == null ? '' : String(t)).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim(); }
+  function expandirRua(r){
+    r = (r || '').trim().replace(/\s+/g,' ');
+    var m = [[/^r\.?\s+/i,'Rua '],[/^av\.?\s+/i,'Avenida '],[/^al\.?\s+/i,'Alameda '],[/^tv\.?\s+/i,'Travessa '],[/^trav\.?\s+/i,'Travessa '],[/^pç\.?\s+|^pca\.?\s+|^praca\s+/i,'Praça '],[/^rod\.?\s+/i,'Rodovia '],[/^est\.?\s+/i,'Estrada '],[/^estr\.?\s+/i,'Estrada ']];
+    for (var i = 0; i < m.length; i++){ if (m[i][0].test(r)){ r = r.replace(m[i][0], m[i][1]); break; } }
+    return r;
+  }
+  function numeroLimpo(n){ var m = String(n || '').match(/\d+/); return m ? m[0] : ''; }
+  /* O resultado precisa estar no estado e na cidade informados; senão é descartado */
+  function resultadoValido(item, a){
+    var ad = item && item.address; if (!ad) return false;
+    if (a.uf && UF_NOMES[a.uf]){
+      var est = semAcento(ad.state || ad['ISO3166-2-lvl4'] || '');
+      if (est && est.indexOf(semAcento(UF_NOMES[a.uf])) === -1 && String(ad['ISO3166-2-lvl4'] || '').toUpperCase() !== 'BR-' + a.uf) return false;
+    }
+    if (a.cidade){
+      var alvo = semAcento(a.cidade);
+      var cands = [ad.city, ad.town, ad.village, ad.municipality, ad.city_district, ad.county].filter(Boolean).map(semAcento);
+      if (cands.length && !cands.some(function(c){ return c === alvo || c.indexOf(alvo) !== -1 || alvo.indexOf(c) !== -1; })) return false;
+    }
+    return true;
+  }
+  function nominatimBusca(params, a){
+    var qs = 'format=jsonv2&limit=5&addressdetails=1&countrycodes=br&accept-language=pt-BR&' + Object.keys(params).filter(function(k){ return params[k]; }).map(function(k){ return k + '=' + encodeURIComponent(params[k]); }).join('&');
+    return pausa().then(function(){ return fetch('https://nominatim.openstreetmap.org/search?' + qs); })
+      .then(function(r){ return r.json(); })
+      .then(function(arr){
+        if (!arr || !arr.length) return null;
+        var ok = arr.filter(function(it){ return resultadoValido(it, a); });
+        if (!ok.length) return null;
+        var it = ok[0];
+        return { lat: parseFloat(it.lat), lng: parseFloat(it.lon), casa: !!(it.address && it.address.house_number) };
+      }).catch(function(){ return null; });
+  }
   function nominatim(q){
     return pausa().then(function(){
       return fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=br&accept-language=pt-BR&q=' + encodeURIComponent(q));
@@ -6237,30 +6591,71 @@
         return (isFinite(lat) && isFinite(lng)) ? { lat: lat, lng: lng } : null;
       }).catch(function(){ return null; });
   }
-  function geocodificar(a){
-    var cidadeUf = [a.cidade, a.uf, 'Brasil'].filter(Boolean).join(', ');
-    var passos = [];
-    if (a.rua) passos.push(function(){
-      return nominatim([a.rua, a.numero, a.bairro, cidadeUf].filter(Boolean).join(', '))
-        .then(function(p){ return p && { lat:p.lat, lng:p.lng, precisao:'exato' }; });
-    });
-    if (a.rua) passos.push(function(){
-      return nominatim([a.rua, a.bairro, cidadeUf].filter(Boolean).join(', '))
-        .then(function(p){ return p && { lat:p.lat, lng:p.lng, precisao:'rua' }; });
-    });
-    passos.push(function(){
-      return porCep(a.cep).then(function(p){ return p && { lat:p.lat, lng:p.lng, precisao:'rua' }; });
-    });
-    if (a.bairro && a.cidade) passos.push(function(){
-      return nominatim([a.bairro, cidadeUf].join(', '))
-        .then(function(p){ return p && { lat:p.lat, lng:p.lng, precisao:'bairro' }; });
-    });
-    if (a.cidade) passos.push(function(){
-      return nominatim(cidadeUf).then(function(p){ return p && { lat:p.lat, lng:p.lng, precisao:'cidade' }; });
-    });
-    return passos.reduce(function(prom, passo){
-      return prom.then(function(res){ return res || passo(); });
-    }, Promise.resolve(null));
+  function viaCep(cep){
+    cep = (cep || '').replace(/\D/g,'');
+    if (cep.length !== 8) return Promise.resolve(null);
+    return fetch('https://viacep.com.br/ws/' + cep + '/json/')
+      .then(function(r){ return r.json(); })
+      .then(function(d){ return d && !d.erro ? d : null; })
+      .catch(function(){ return null; });
+  }
+  async function geocodificar(a){
+    var cidade = a.cidade, uf = a.uf;
+    var rua = expandirRua(a.rua), num = numeroLimpo(a.numero), bairro = a.bairro;
+    var oficial = await viaCep(a.cep);                 // dados oficiais do CEP corrigem rua/cidade/UF digitados errado
+    if (oficial){
+      if (oficial.localidade) cidade = oficial.localidade;
+      if (oficial.uf) uf = oficial.uf;
+      if (!rua && oficial.logradouro) rua = oficial.logradouro;
+      if (!bairro && oficial.bairro) bairro = oficial.bairro;
+    }
+    var base = { cidade: cidade, uf: uf };
+    var estado = UF_NOMES[uf] || uf || '';
+    var ruaOficial = oficial && oficial.logradouro ? oficial.logradouro : '';
+    var ruas = [];
+    [rua, ruaOficial].forEach(function(r){ if (r && ruas.indexOf(r) === -1) ruas.push(r); });
+
+    var res = null, i, r;
+    // 1) Rua + número (consulta estruturada)
+    for (i = 0; i < ruas.length && !res; i++){
+      r = ruas[i];
+      if (num){
+        res = await nominatimBusca({ street: num + ' ' + r, city: cidade, state: estado, country: 'Brasil' }, base);
+        if (res) res = { lat: res.lat, lng: res.lng, precisao: res.casa ? 'exato' : 'rua' };
+      }
+    }
+    // 2) Rua sem número
+    for (i = 0; i < ruas.length && !res; i++){
+      r = ruas[i];
+      res = await nominatimBusca({ street: r, city: cidade, state: estado, country: 'Brasil' }, base);
+      if (res) res = { lat: res.lat, lng: res.lng, precisao: 'rua' };
+    }
+    // 3) Texto livre (sem o bairro, que costuma atrapalhar)
+    for (i = 0; i < ruas.length && !res; i++){
+      r = ruas[i];
+      var qTxt = [r + (num ? ', ' + num : ''), cidade, estado, 'Brasil'].filter(Boolean).join(', ');
+      res = await nominatimBusca({ q: qTxt }, base);
+      if (res) res = { lat: res.lat, lng: res.lng, precisao: res.casa ? 'exato' : 'rua' };
+    }
+    // 4) CEP
+    if (!res){
+      var c = await porCep(a.cep);
+      if (c) res = { lat: c.lat, lng: c.lng, precisao: 'rua' };
+    }
+    if (!res && a.cep){
+      var cp = await nominatimBusca({ postalcode: (a.cep || '').replace(/\D/g,'').replace(/(\d{5})(\d{3})/, '$1-$2'), city: cidade, state: estado, country: 'Brasil' }, base);
+      if (cp) res = { lat: cp.lat, lng: cp.lng, precisao: 'rua' };
+    }
+    // 5) Bairro e cidade (aproximado)
+    if (!res && bairro && cidade){
+      var b = await nominatimBusca({ q: [bairro, cidade, estado, 'Brasil'].join(', ') }, base);
+      if (b) res = { lat: b.lat, lng: b.lng, precisao: 'bairro' };
+    }
+    if (!res && cidade){
+      var cd = await nominatimBusca({ city: cidade, state: estado, country: 'Brasil' }, base);
+      if (cd) res = { lat: cd.lat, lng: cd.lng, precisao: 'cidade' };
+    }
+    return res;
   }
 
   /* ---------- Mapa ---------- */
@@ -6512,6 +6907,1107 @@
       if(window.innerWidth <= 900) closeMenu();
     });
   });
+})();
+</script>
+
+
+<!-- ===== Pedidos: Roteiro de entrega ===== -->
+<script>
+(function(){
+  var view = document.getElementById('view-roteiro-entrega');
+  if (!view) return;
+  function $(id){ return document.getElementById(id); }
+
+  var STATUS_EM_ENTREGA = 3;                 // mesmo código usado no Kanban ("Em entrega")
+  var COLECAO   = 'rotas_entrega';           // coleção NOVA no Firestore (não toca nas existentes)
+  var GEO_KEY   = 'crm_mapa_geocache_v2';    // cache de geocodificação compartilhado com o Mapa de clientes
+  var LOCAL_KEY = 'crm_roteiros_entrega_v1'; // reserva local, usada só se o Firestore recusar a coleção
+  var PREF_KEY  = 'crm_roteiro_prefs_v1';
+  var OSRM      = 'https://router.project-osrm.org';
+
+  var STATUS_ROTA = {
+    salva:        { label:'Salva',        cls:'is-salva' },
+    em_andamento: { label:'Em andamento', cls:'is-andamento' },
+    concluida:    { label:'Concluída',    cls:'is-concluida' }
+  };
+
+  /* ---------- Estado ---------- */
+  var rotas = [];            // rotas salvas
+  var storeMode = 'firestore';
+  var tab = 'nova';
+  var filtro = 'todas';
+  var selectedId = null;     // rota salva aberta
+  var draft = null;          // rota gerada, ainda não salva
+  var work = null;           // cópia de trabalho ao editar uma rota salva
+  var gerando = false, ocupado = false;
+  var map = null, layer = null, markers = {}, mapSig = '', focoIdx = -1;
+  var recalcTimer = null;
+
+  /* ---------- Utilidades ---------- */
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(m){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];
+    });
+  }
+  function money(v){ return 'R$ ' + (parseFloat(v || 0)).toFixed(2).replace('.', ','); }
+  function p2(n){ return n < 10 ? '0' + n : '' + n; }
+  function fmtData(ts){ var d = new Date(ts); return p2(d.getDate()) + '/' + p2(d.getMonth()+1) + '/' + d.getFullYear(); }
+  function fmtDataHora(ts){ var d = new Date(ts); return fmtData(ts) + ' às ' + p2(d.getHours()) + ':' + p2(d.getMinutes()); }
+  function fmtKm(m){ return (m / 1000).toFixed(1).replace('.', ',') + ' km'; }
+  function fmtDur(s){
+    var min = Math.max(1, Math.round(s / 60));
+    if (min < 60) return min + ' min';
+    return Math.floor(min / 60) + ' h ' + p2(min % 60) + ' min';
+  }
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+  function haversine(a, b){
+    var R = 6371000, r = Math.PI / 180;
+    var dLat = (b.lat - a.lat) * r, dLng = (b.lng - a.lng) * r;
+    var x = Math.sin(dLat/2) * Math.sin(dLat/2) +
+            Math.cos(a.lat*r) * Math.cos(b.lat*r) * Math.sin(dLng/2) * Math.sin(dLng/2);
+    return 2 * R * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
+  }
+  function pausaUi(){ return new Promise(function(r){ setTimeout(r, 0); }); }
+
+  function lerPrefs(){ try { return JSON.parse(localStorage.getItem(PREF_KEY) || '{}') || {}; } catch(e){ return {}; } }
+  function gravarPrefs(){
+    try {
+      localStorage.setItem(PREF_KEY, JSON.stringify({
+        voltar: $('rot-voltar').checked, incluir: $('rot-incluir-ativas').checked
+      }));
+    } catch(e){}
+  }
+
+  /* ---------- Clientes / pedidos (somente leitura) ---------- */
+  function nomeDe(c){ return (c.tipo === 'pf' ? c.nome : c.razao) || 'Sem nome'; }
+  function enderecoDe(c){
+    var e = c.entrega && (c.entrega.rua || c.entrega.cep) ? c.entrega : c.faturamento;
+    return e && (e.rua || e.cep || e.cidade) ? e : null;
+  }
+  function chave(a){
+    return [a.rua, a.numero, a.bairro, a.cidade, a.uf, (a.cep || '').replace(/\D/g,'')]
+      .map(function(x){ return (x || '').toString().trim().toLowerCase(); }).join('|');
+  }
+  function textoEndereco(a){
+    if (!a) return '';
+    var l1 = [a.rua, a.numero].filter(Boolean).join(', ');
+    if (a.complemento) l1 += ' (' + a.complemento + ')';
+    var l2 = [a.bairro, [a.cidade, a.uf].filter(Boolean).join('/')].filter(Boolean).join(' – ');
+    var l3 = a.cep ? 'CEP ' + a.cep : '';
+    return [l1, l2, l3].filter(Boolean).join(' · ');
+  }
+  function clienteDe(p){
+    var cs = window.__crmClientes || [];
+    var c = cs.find(function(x){ return x.id === p.clienteId; });
+    if (!c && p.clienteCodigo) c = cs.find(function(x){ return x.codigo && x.codigo === p.clienteCodigo; });
+    return c || null;
+  }
+  function pedKey(p){ return p.docId || p.id; }
+
+  function pedidosEmRotasAtivas(){
+    var set = {};
+    rotas.forEach(function(r){
+      if (r.status === 'concluida') return;
+      (r.paradas || []).forEach(function(s){ set[s.pedidoDocId || s.pedidoId] = true; });
+    });
+    return set;
+  }
+  function elegiveis(incluirAtivas){
+    var emRota = pedidosEmRotasAtivas();
+    return (window.__crmPedidos || []).filter(function(p){
+      return p.status === STATUS_EM_ENTREGA && (incluirAtivas || !emRota[pedKey(p)]);
+    });
+  }
+  function sigPedidos(lista){
+    return lista.map(function(p){ return pedKey(p) + ':' + (p.clienteId || ''); }).sort().join('|');
+  }
+
+  /* ---------- Geocodificação (mesma lógica/cache do Mapa de clientes) ---------- */
+  var lastCall = 0;
+  function pausa(){
+    var espera = Math.max(0, 1100 - (Date.now() - lastCall));
+    return new Promise(function(r){ setTimeout(function(){ lastCall = Date.now(); r(); }, espera); });
+  }
+  function lerCache(){ try { return JSON.parse(localStorage.getItem(GEO_KEY) || '{}') || {}; } catch(e){ return {}; } }
+  function gravarCache(k, v){ var c = lerCache(); c[k] = v; try { localStorage.setItem(GEO_KEY, JSON.stringify(c)); } catch(e){} }
+
+  /* ---- Geocodificação melhorada: consulta estruturada, validação de cidade/UF e correção via CEP ---- */
+  var UF_NOMES = {AC:'Acre',AL:'Alagoas',AP:'Amapá',AM:'Amazonas',BA:'Bahia',CE:'Ceará',DF:'Distrito Federal',ES:'Espírito Santo',GO:'Goiás',MA:'Maranhão',MT:'Mato Grosso',MS:'Mato Grosso do Sul',MG:'Minas Gerais',PA:'Pará',PB:'Paraíba',PR:'Paraná',PE:'Pernambuco',PI:'Piauí',RJ:'Rio de Janeiro',RN:'Rio Grande do Norte',RS:'Rio Grande do Sul',RO:'Rondônia',RR:'Roraima',SC:'Santa Catarina',SP:'São Paulo',SE:'Sergipe',TO:'Tocantins'};
+  function semAcento(t){ return (t == null ? '' : String(t)).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim(); }
+  function expandirRua(r){
+    r = (r || '').trim().replace(/\s+/g,' ');
+    var m = [[/^r\.?\s+/i,'Rua '],[/^av\.?\s+/i,'Avenida '],[/^al\.?\s+/i,'Alameda '],[/^tv\.?\s+/i,'Travessa '],[/^trav\.?\s+/i,'Travessa '],[/^pç\.?\s+|^pca\.?\s+|^praca\s+/i,'Praça '],[/^rod\.?\s+/i,'Rodovia '],[/^est\.?\s+/i,'Estrada '],[/^estr\.?\s+/i,'Estrada ']];
+    for (var i = 0; i < m.length; i++){ if (m[i][0].test(r)){ r = r.replace(m[i][0], m[i][1]); break; } }
+    return r;
+  }
+  function numeroLimpo(n){ var m = String(n || '').match(/\d+/); return m ? m[0] : ''; }
+  /* O resultado precisa estar no estado e na cidade informados; senão é descartado */
+  function resultadoValido(item, a){
+    var ad = item && item.address; if (!ad) return false;
+    if (a.uf && UF_NOMES[a.uf]){
+      var est = semAcento(ad.state || ad['ISO3166-2-lvl4'] || '');
+      if (est && est.indexOf(semAcento(UF_NOMES[a.uf])) === -1 && String(ad['ISO3166-2-lvl4'] || '').toUpperCase() !== 'BR-' + a.uf) return false;
+    }
+    if (a.cidade){
+      var alvo = semAcento(a.cidade);
+      var cands = [ad.city, ad.town, ad.village, ad.municipality, ad.city_district, ad.county].filter(Boolean).map(semAcento);
+      if (cands.length && !cands.some(function(c){ return c === alvo || c.indexOf(alvo) !== -1 || alvo.indexOf(c) !== -1; })) return false;
+    }
+    return true;
+  }
+  function nominatimBusca(params, a){
+    var qs = 'format=jsonv2&limit=5&addressdetails=1&countrycodes=br&accept-language=pt-BR&' + Object.keys(params).filter(function(k){ return params[k]; }).map(function(k){ return k + '=' + encodeURIComponent(params[k]); }).join('&');
+    return pausa().then(function(){ return fetch('https://nominatim.openstreetmap.org/search?' + qs); })
+      .then(function(r){ return r.json(); })
+      .then(function(arr){
+        if (!arr || !arr.length) return null;
+        var ok = arr.filter(function(it){ return resultadoValido(it, a); });
+        if (!ok.length) return null;
+        var it = ok[0];
+        return { lat: parseFloat(it.lat), lng: parseFloat(it.lon), casa: !!(it.address && it.address.house_number) };
+      }).catch(function(){ return null; });
+  }
+  function nominatim(q){
+    return pausa().then(function(){
+      return fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=br&accept-language=pt-BR&q=' + encodeURIComponent(q));
+    }).then(function(r){ return r.json(); })
+      .then(function(arr){ return arr && arr[0] ? { lat: parseFloat(arr[0].lat), lng: parseFloat(arr[0].lon) } : null; })
+      .catch(function(){ return null; });
+  }
+  function porCep(cep){
+    cep = (cep || '').replace(/\D/g,'');
+    if (cep.length !== 8) return Promise.resolve(null);
+    return fetch('https://brasilapi.com.br/api/cep/v2/' + cep)
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        var k = d && d.location && d.location.coordinates;
+        var lat = k && parseFloat(k.latitude), lng = k && parseFloat(k.longitude);
+        return (isFinite(lat) && isFinite(lng)) ? { lat: lat, lng: lng } : null;
+      }).catch(function(){ return null; });
+  }
+  function viaCep(cep){
+    cep = (cep || '').replace(/\D/g,'');
+    if (cep.length !== 8) return Promise.resolve(null);
+    return fetch('https://viacep.com.br/ws/' + cep + '/json/')
+      .then(function(r){ return r.json(); })
+      .then(function(d){ return d && !d.erro ? d : null; })
+      .catch(function(){ return null; });
+  }
+  async function geocodificar(a){
+    var cidade = a.cidade, uf = a.uf;
+    var rua = expandirRua(a.rua), num = numeroLimpo(a.numero), bairro = a.bairro;
+    var oficial = await viaCep(a.cep);                 // dados oficiais do CEP corrigem rua/cidade/UF digitados errado
+    if (oficial){
+      if (oficial.localidade) cidade = oficial.localidade;
+      if (oficial.uf) uf = oficial.uf;
+      if (!rua && oficial.logradouro) rua = oficial.logradouro;
+      if (!bairro && oficial.bairro) bairro = oficial.bairro;
+    }
+    var base = { cidade: cidade, uf: uf };
+    var estado = UF_NOMES[uf] || uf || '';
+    var ruaOficial = oficial && oficial.logradouro ? oficial.logradouro : '';
+    var ruas = [];
+    [rua, ruaOficial].forEach(function(r){ if (r && ruas.indexOf(r) === -1) ruas.push(r); });
+
+    var res = null, i, r;
+    // 1) Rua + número (consulta estruturada)
+    for (i = 0; i < ruas.length && !res; i++){
+      r = ruas[i];
+      if (num){
+        res = await nominatimBusca({ street: num + ' ' + r, city: cidade, state: estado, country: 'Brasil' }, base);
+        if (res) res = { lat: res.lat, lng: res.lng, precisao: res.casa ? 'exato' : 'rua' };
+      }
+    }
+    // 2) Rua sem número
+    for (i = 0; i < ruas.length && !res; i++){
+      r = ruas[i];
+      res = await nominatimBusca({ street: r, city: cidade, state: estado, country: 'Brasil' }, base);
+      if (res) res = { lat: res.lat, lng: res.lng, precisao: 'rua' };
+    }
+    // 3) Texto livre (sem o bairro, que costuma atrapalhar)
+    for (i = 0; i < ruas.length && !res; i++){
+      r = ruas[i];
+      var qTxt = [r + (num ? ', ' + num : ''), cidade, estado, 'Brasil'].filter(Boolean).join(', ');
+      res = await nominatimBusca({ q: qTxt }, base);
+      if (res) res = { lat: res.lat, lng: res.lng, precisao: res.casa ? 'exato' : 'rua' };
+    }
+    // 4) CEP
+    if (!res){
+      var c = await porCep(a.cep);
+      if (c) res = { lat: c.lat, lng: c.lng, precisao: 'rua' };
+    }
+    if (!res && a.cep){
+      var cp = await nominatimBusca({ postalcode: (a.cep || '').replace(/\D/g,'').replace(/(\d{5})(\d{3})/, '$1-$2'), city: cidade, state: estado, country: 'Brasil' }, base);
+      if (cp) res = { lat: cp.lat, lng: cp.lng, precisao: 'rua' };
+    }
+    // 5) Bairro e cidade (aproximado)
+    if (!res && bairro && cidade){
+      var b = await nominatimBusca({ q: [bairro, cidade, estado, 'Brasil'].join(', ') }, base);
+      if (b) res = { lat: b.lat, lng: b.lng, precisao: 'bairro' };
+    }
+    if (!res && cidade){
+      var cd = await nominatimBusca({ city: cidade, state: estado, country: 'Brasil' }, base);
+      if (cd) res = { lat: cd.lat, lng: cd.lng, precisao: 'cidade' };
+    }
+    return res;
+  }
+
+  /* Monta a "parada" (snapshot do pedido + cliente + coordenadas) */
+  async function montarParada(ped){
+    var c = clienteDe(ped);
+    var a = c ? enderecoDe(c) : null;
+    var s = {
+      pedidoDocId: ped.docId || '',
+      pedidoId: ped.id || '',
+      clienteId: c ? c.id : (ped.clienteId || ''),
+      clienteCodigo: (c && c.codigo) || ped.clienteCodigo || '',
+      razaoSocial: c ? nomeDe(c) : (ped.clienteNome || '—'),
+      itens: (ped.itens || []).map(function(i){ return { nome:i.nome, qtd:i.qtd, preco:i.preco }; }),
+      total: Number(ped.total) || 0,
+      pagamento: ped.pagamento || '—',
+      endereco: null, enderecoTexto: '', obsEntrega: '',
+      lat: null, lng: null, precisao: '', motivo: '',
+      entregue: false, entregueEm: null
+    };
+    if (!a){ s.motivo = 'sem-endereco'; return s; }
+    s.endereco = { rua:a.rua||'', numero:a.numero||'', complemento:a.complemento||'', bairro:a.bairro||'', cidade:a.cidade||'', uf:a.uf||'', cep:a.cep||'' };
+    s.enderecoTexto = textoEndereco(a);
+    s.obsEntrega = a.observacao || '';
+    var k = chave(a);
+    var info = lerCache()[k];
+    if (!info){
+      info = await geocodificar(a);
+      if (info) gravarCache(k, info);
+    }
+    if (info){ s.lat = info.lat; s.lng = info.lng; s.precisao = info.precisao || ''; }
+    else s.motivo = 'nao-localizado';
+    return s;
+  }
+
+  /* Ponto de partida SEMPRE fixo: Casa do Suspiro */
+  var ORIGEM_FIXA = {
+    texto: 'Casa do Suspiro — R. Avelino Faria de Souza Franco, 858 - Vila Nova Aparecida, Mogi das Cruzes - SP, 08830-290',
+    endereco: { rua: 'Rua Avelino Faria de Souza Franco', numero: '858', bairro: 'Vila Nova Aparecida', cidade: 'Mogi das Cruzes', uf: 'SP', cep: '08830-290' }
+  };
+  async function resolverOrigem(){
+    var k = 'origem|casa-do-suspiro|v2';
+    var info = lerCache()[k];
+    if (!info){
+      info = await geocodificar(ORIGEM_FIXA.endereco);
+      if (!info) throw new Error('Não consegui localizar o endereço da Casa do Suspiro agora. Verifique a conexão e tente novamente.');
+      gravarCache(k, info);
+    }
+    return { texto: ORIGEM_FIXA.texto, lat: info.lat, lng: info.lng };
+  }
+
+  /* ---------- Roteirização (menor caminho) ---------- */
+  function fetchJson(url, ms){
+    var ctrl = new AbortController();
+    var t = setTimeout(function(){ ctrl.abort(); }, ms || 15000);
+    return fetch(url, { signal: ctrl.signal }).then(function(r){
+      clearTimeout(t);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).catch(function(e){ clearTimeout(t); throw e; });
+  }
+  function coordsOsrm(pts){ return pts.map(function(p){ return p.lng.toFixed(6) + ',' + p.lat.toFixed(6); }).join(';'); }
+
+  /* Matriz de distâncias por estrada (OSRM); se falhar, usa distância em linha reta x 1,3 */
+  async function matrizDistancias(pts){
+    var D = null;
+    try {
+      if (pts.length <= 100){
+        var j = await fetchJson(OSRM + '/table/v1/driving/' + coordsOsrm(pts) + '?annotations=distance');
+        if (j && j.distances) D = j.distances;
+      }
+    } catch(e){ D = null; }
+    var out = [];
+    for (var i = 0; i < pts.length; i++){
+      out[i] = [];
+      for (var k = 0; k < pts.length; k++){
+        var v = D && D[i] && D[i][k];
+        out[i][k] = (i === k) ? 0 : ((v == null) ? haversine(pts[i], pts[k]) * 1.3 : v);
+      }
+    }
+    return out;
+  }
+
+  function custoOrdem(ord, cs, cm, ce){
+    if (!ord.length) return 0;
+    var c = cs[ord[0]];
+    for (var i = 1; i < ord.length; i++) c += cm[ord[i-1]][ord[i]];
+    return c + ce[ord[ord.length-1]];
+  }
+  function heldKarp(cs, cm, ce){
+    var n = cs.length, N = 1 << n, INF = 1e18;
+    var dp = new Float64Array(N * n).fill(INF);
+    var par = new Int8Array(N * n).fill(-1);
+    for (var i = 0; i < n; i++) dp[(1 << i) * n + i] = cs[i];
+    for (var mask = 1; mask < N; mask++){
+      for (var j = 0; j < n; j++){
+        if (!(mask & (1 << j))) continue;
+        var cur = dp[mask * n + j];
+        if (cur >= INF) continue;
+        for (var k = 0; k < n; k++){
+          if (mask & (1 << k)) continue;
+          var nm = mask | (1 << k), v = cur + cm[j][k];
+          if (v < dp[nm * n + k]){ dp[nm * n + k] = v; par[nm * n + k] = j; }
+        }
+      }
+    }
+    var best = -1, bv = INF, full = N - 1;
+    for (var e = 0; e < n; e++){
+      var t = dp[full * n + e] + ce[e];
+      if (t < bv){ bv = t; best = e; }
+    }
+    var ord = [], m = full, jj = best;
+    while (jj >= 0){ ord.push(jj); var pj = par[m * n + jj]; m ^= (1 << jj); jj = pj; }
+    return ord.reverse();
+  }
+  function heuristica(cs, cm, ce){
+    var n = cs.length, vis = {}, ord = [], i;
+    var cur = 0;
+    for (i = 1; i < n; i++) if (cs[i] < cs[cur]) cur = i;
+    ord.push(cur); vis[cur] = true;
+    while (ord.length < n){
+      var nx = -1;
+      for (i = 0; i < n; i++) if (!vis[i] && (nx < 0 || cm[cur][i] < cm[cur][nx])) nx = i;
+      ord.push(nx); vis[nx] = true; cur = nx;
+    }
+    var best = custoOrdem(ord, cs, cm, ce), melhorou = true, guard = 0;
+    while (melhorou && guard++ < 60){
+      melhorou = false;
+      var a, b, cand, c;
+      for (a = 0; a < n - 1; a++){          // 2-opt
+        for (b = a + 1; b < n; b++){
+          cand = ord.slice(0, a).concat(ord.slice(a, b + 1).reverse(), ord.slice(b + 1));
+          c = custoOrdem(cand, cs, cm, ce);
+          if (c < best - 1e-6){ ord = cand; best = c; melhorou = true; }
+        }
+      }
+      for (a = 0; a < n; a++){              // or-opt (realoca 1 parada)
+        for (b = 0; b < n; b++){
+          if (a === b) continue;
+          cand = ord.slice(); var x = cand.splice(a, 1)[0]; cand.splice(b, 0, x);
+          c = custoOrdem(cand, cs, cm, ce);
+          if (c < best - 1e-6){ ord = cand; best = c; melhorou = true; }
+        }
+      }
+    }
+    return ord;
+  }
+  /* locs: [{lat,lng}], start/end: ponto ou null (null = livre).  Retorna a ordem ótima dos índices de locs. */
+  async function otimizarOrdem(locs, start, end){
+    var n = locs.length;
+    if (n <= 1) return locs.map(function(_, i){ return i; });
+    var pts = [], si = -1, ei = -1;
+    if (start){ si = pts.length; pts.push(start); }
+    var off = pts.length;
+    locs.forEach(function(l){ pts.push(l); });
+    if (end){ ei = pts.length; pts.push(end); }
+    var D = await matrizDistancias(pts);
+    var cs = [], cm = [], ce = [];
+    for (var i = 0; i < n; i++){
+      cs[i] = si >= 0 ? D[si][off + i] : 0;
+      ce[i] = ei >= 0 ? D[off + i][ei] : 0;
+      cm[i] = [];
+      for (var j = 0; j < n; j++) cm[i][j] = D[off + i][off + j];
+    }
+    return n <= 15 ? heldKarp(cs, cm, ce) : heuristica(cs, cm, ce);
+  }
+
+  /* Ordena paradas agrupando as que têm o mesmo ponto no mapa; sem localização vão ao final */
+  async function ordenarParadas(paradas, start, end){
+    var loc = paradas.filter(function(s){ return s.lat != null; });
+    var sem = paradas.filter(function(s){ return s.lat == null; });
+    var grupos = {}, locs = [];
+    loc.forEach(function(s){
+      var k = s.lat.toFixed(5) + ',' + s.lng.toFixed(5);
+      if (!grupos[k]){ grupos[k] = { lat: s.lat, lng: s.lng, itens: [] }; locs.push(grupos[k]); }
+      grupos[k].itens.push(s);
+    });
+    var ordem = await otimizarOrdem(locs, start, end);
+    var res = [];
+    ordem.forEach(function(i){ locs[i].itens.forEach(function(s){ res.push(s); }); });
+    return res.concat(sem);
+  }
+
+  function pontosRota(v){
+    var p = [];
+    if (v.origem && v.origem.lat != null) p.push(v.origem);
+    (v.paradas || []).forEach(function(s){ if (s.lat != null) p.push(s); });
+    if (v.origem && v.origem.lat != null && v.voltar && p.length > 1) p.push(v.origem);
+    return p;
+  }
+  function decodePoly(str){
+    var i = 0, lat = 0, lng = 0, out = [];
+    while (i < str.length){
+      var b, shift = 0, res = 0;
+      do { b = str.charCodeAt(i++) - 63; res |= (b & 31) << shift; shift += 5; } while (b >= 32);
+      lat += (res & 1) ? ~(res >> 1) : (res >> 1);
+      shift = 0; res = 0;
+      do { b = str.charCodeAt(i++) - 63; res |= (b & 31) << shift; shift += 5; } while (b >= 32);
+      lng += (res & 1) ? ~(res >> 1) : (res >> 1);
+      out.push([lat / 1e5, lng / 1e5]);
+    }
+    return out;
+  }
+  /* Calcula distância, tempo e traçado pelas ruas da rota, na ordem atual */
+  async function calcRota(v){
+    var pts = pontosRota(v);
+    v.geomStale = false;
+    if (pts.length < 2){ v.distanciaM = 0; v.duracaoS = 0; v.geom = ''; v.aproximado = false; return; }
+    try {
+      var j = await fetchJson(OSRM + '/route/v1/driving/' + coordsOsrm(pts) + '?overview=full&geometries=polyline');
+      var r = j.routes[0];
+      v.distanciaM = r.distance; v.duracaoS = r.duration; v.geom = r.geometry; v.aproximado = false;
+    } catch(e){
+      var d = 0;
+      for (var i = 1; i < pts.length; i++) d += haversine(pts[i-1], pts[i]) * 1.3;
+      v.distanciaM = d; v.duracaoS = d / (30000 / 3600); v.geom = ''; v.aproximado = true;
+    }
+  }
+
+  /* ---------- Armazenamento (Firestore; reserva local se a coleção for recusada) ---------- */
+  function lerLocal(){ try { return JSON.parse(localStorage.getItem(LOCAL_KEY) || '[]') || []; } catch(e){ return []; } }
+  function gravarLocal(){ try { localStorage.setItem(LOCAL_KEY, JSON.stringify(rotas)); } catch(e){} }
+  function trocarParaLocal(err){
+    console.warn('Roteiro de entrega: usando armazenamento local.', err);
+    storeMode = 'local';
+    rotas = lerLocal();
+    var w = $('rot-store-warn');
+    w.innerHTML = '<i class="ti ti-alert-circle" aria-hidden="true"></i><span><b>Rotas salvas só neste navegador.</b> O banco de dados não aceitou a coleção “' + COLECAO + '” (verifique as regras do Firestore). Enquanto isso, as rotas ficam guardadas neste aparelho.</span>';
+    w.hidden = false;
+    render();
+  }
+  function limpo(o){ return JSON.parse(JSON.stringify(o)); }
+
+  async function dbAdd(o){
+    o = limpo(o);
+    if (storeMode === 'firestore'){
+      try {
+        var m = window.__fsModules;
+        var ref = await m.addDoc(m.collection(window.__db, COLECAO), o);
+        return ref.id;
+      } catch(e){ trocarParaLocal(e); }
+    }
+    var id = 'local_' + Date.now();
+    rotas.unshift(Object.assign({ id: id }, o));
+    gravarLocal();
+    return id;
+  }
+  async function dbUpdate(id, campos){
+    campos = limpo(campos);
+    if (storeMode === 'firestore'){
+      try {
+        var m = window.__fsModules;
+        await m.updateDoc(m.doc(window.__db, COLECAO, id), campos);
+        return;
+      } catch(e){ trocarParaLocal(e); return; }
+    }
+    var r = rotas.find(function(x){ return x.id === id; });
+    if (r) Object.assign(r, campos);
+    gravarLocal();
+  }
+  async function dbDelete(id){
+    if (storeMode === 'firestore'){
+      try {
+        var m = window.__fsModules;
+        await m.deleteDoc(m.doc(window.__db, COLECAO, id));
+        return;
+      } catch(e){ trocarParaLocal(e); return; }
+    }
+    rotas = rotas.filter(function(x){ return x.id !== id; });
+    gravarLocal();
+  }
+  function iniciarStore(){
+    if (!window.__db || !window.__fsModules){ setTimeout(iniciarStore, 250); return; }
+    var m = window.__fsModules;
+    try {
+      m.onSnapshot(m.collection(window.__db, COLECAO), function(snap){
+        if (storeMode !== 'firestore') return;
+        var lista = [];
+        snap.forEach(function(d){ lista.push(Object.assign({}, d.data(), { id: d.id })); });
+        rotas = lista;
+        render();
+      }, function(err){ trocarParaLocal(err); });
+    } catch(e){ trocarParaLocal(e); }
+  }
+
+  /* ---------- Rota em exibição ---------- */
+  function atual(){
+    if (tab === 'nova') return draft ? { kind: 'draft', rota: draft } : null;
+    if (!selectedId) return null;
+    var r = rotas.find(function(x){ return x.id === selectedId; });
+    return r ? { kind: 'saved', rota: r } : null;
+  }
+  function viewObj(){
+    var c = atual();
+    if (!c) return null;
+    return (c.kind === 'saved' && work) ? work : c.rota;
+  }
+  function editavel(){
+    var c = atual();
+    return !!c && (c.kind === 'draft' || !!work);
+  }
+
+  /* ---------- Renderização ---------- */
+  function statusPill(st){
+    var s = STATUS_ROTA[st];
+    return s ? '<span class="rot-pill ' + s.cls + '">' + s.label + '</span>' : '';
+  }
+  function totalValor(v){ return (v.paradas || []).reduce(function(s, p){ return s + (Number(p.total) || 0); }, 0); }
+  function feitas(v){ return (v.paradas || []).filter(function(p){ return p.entregue; }).length; }
+
+  function render(){
+    // sanidade: rota aberta que foi excluída
+    if (tab === 'salvas' && selectedId && !rotas.some(function(r){ return r.id === selectedId; })){ selectedId = null; work = null; }
+
+    document.querySelectorAll('[data-rot-tab]').forEach(function(b){
+      b.classList.toggle('is-active', b.getAttribute('data-rot-tab') === tab);
+    });
+    $('rot-count').textContent = rotas.length;
+    $('rot-pane-nova').hidden = tab !== 'nova';
+    $('rot-pane-salvas').hidden = !(tab === 'salvas' && !selectedId);
+
+    renderNovaInfo();
+    if (tab === 'salvas' && !selectedId) renderLista();
+    renderViewer();
+  }
+
+  /* Informações do painel "Nova rota" (contagem de pedidos e aviso de rota desatualizada) */
+  function renderNovaInfo(){
+    var incl = $('rot-incluir-ativas').checked;
+    var lista = elegiveis(incl);
+    var todos = elegiveis(true);
+    var fora = todos.length - lista.length;
+    var txt;
+    if (!(window.__crmPedidos || []).length) txt = 'Carregando pedidos…';
+    else if (!lista.length) txt = 'Nenhum pedido com status “Em entrega”' + (fora ? ' disponível para uma nova rota' : '') + '.';
+    else txt = '<b>' + lista.length + '</b> pedido' + (lista.length > 1 ? 's' : '') + ' com status “Em entrega”.';
+    if (fora > 0 && !incl) txt += ' ' + fora + ' já ' + (fora > 1 ? 'estão' : 'está') + ' em rota salva (não finalizada) e ficam de fora.';
+    $('rot-pend').innerHTML = txt;
+
+    $('rot-nova-vazio').hidden = !!draft || tab !== 'nova';
+
+    var st = $('rot-stale');
+    if (draft && tab === 'nova' && !gerando){
+      var atualSig = sigPedidos(lista);
+      if (atualSig !== draft.sig){
+        var antes = {}, agora = {};
+        (draft.sig ? draft.sig.split('|') : []).forEach(function(x){ antes[x] = 1; });
+        atualSig.split('|').forEach(function(x){ if (x) agora[x] = 1; });
+        var mais = Object.keys(agora).filter(function(k){ return !antes[k]; }).length;
+        var menos = Object.keys(antes).filter(function(k){ return k && !agora[k]; }).length;
+        var partes = [];
+        if (mais) partes.push(mais + ' pedido' + (mais > 1 ? 's' : '') + ' entrou' + (mais > 1 ? 'ram' : '') + ' em “Em entrega”');
+        if (menos) partes.push(menos + ' pedido' + (menos > 1 ? 's' : '') + ' saiu' + (menos > 1 ? 'ram' : '') + ' de “Em entrega”');
+        $('rot-stale-text').innerHTML = '<b>A rota está desatualizada:</b> ' + (partes.join(' e ') || 'os pedidos mudaram') + '. Clique em <b>Gerar rota</b> para atualizar.';
+        st.hidden = false;
+      } else st.hidden = true;
+    } else st.hidden = true;
+  }
+
+  function renderLista(){
+    var box = $('rot-list');
+    var q = ($('rot-busca').value || '').trim().toLowerCase();
+    var lista = rotas.filter(function(r){
+      if (filtro !== 'todas' && r.status !== filtro) return false;
+      if (!q) return true;
+      if ((r.nome || '').toLowerCase().indexOf(q) >= 0) return true;
+      return (r.paradas || []).some(function(s){
+        return (s.razaoSocial || '').toLowerCase().indexOf(q) >= 0 || (s.pedidoId || '').toLowerCase().indexOf(q) >= 0;
+      });
+    }).sort(function(a, b){
+      var ta = a.status === 'concluida' ? (a.finalizadaEm || a.criadaEm || 0) : (a.criadaEm || 0);
+      var tb = b.status === 'concluida' ? (b.finalizadaEm || b.criadaEm || 0) : (b.criadaEm || 0);
+      return tb - ta;
+    });
+
+    document.querySelectorAll('[data-rot-filtro]').forEach(function(b){
+      b.classList.toggle('is-active', b.getAttribute('data-rot-filtro') === filtro);
+    });
+
+    box.innerHTML = '';
+    var vazio = $('rot-list-vazio');
+    vazio.hidden = lista.length > 0;
+    if (!lista.length){
+      $('rot-list-vazio-txt').textContent = rotas.length ? 'Nenhuma rota encontrada com esse filtro.' : 'Nenhuma rota salva ainda. Gere uma rota na aba “Nova rota” e clique em “Salvar rota”.';
+    }
+    lista.forEach(function(r){
+      var ps = r.paradas || [];
+      var nomes = ps.slice(0, 4).map(function(s){ return esc(s.razaoSocial); }).join(' → ');
+      if (ps.length > 4) nomes += ' … +' + (ps.length - 4);
+      var datas = 'Criada em ' + fmtDataHora(r.criadaEm || Date.now());
+      if (r.iniciadaEm) datas += '<br>Iniciada em ' + fmtDataHora(r.iniciadaEm);
+      if (r.finalizadaEm) datas += '<br>Finalizada em ' + fmtDataHora(r.finalizadaEm);
+      var el = document.createElement('div');
+      el.className = 'rot-card';
+      el.setAttribute('data-rot-open', r.id);
+      el.innerHTML =
+        '<div class="rot-card-top"><div class="rot-card-name">' + esc(r.nome || 'Rota') + '</div>' + statusPill(r.status) + '</div>' +
+        '<div class="rot-card-meta">' + datas + '</div>' +
+        '<div class="rot-card-stats">' +
+          '<span><i class="ti ti-map-pin" aria-hidden="true"></i>' + ps.length + ' entrega' + (ps.length === 1 ? '' : 's') +
+            (r.status !== 'salva' ? ' (' + feitas(r) + ' feita' + (feitas(r) === 1 ? '' : 's') + ')' : '') + '</span>' +
+          '<span><i class="ti ti-route" aria-hidden="true"></i>' + (r.distanciaM ? (r.aproximado ? '≈ ' : '') + fmtKm(r.distanciaM) : '—') + '</span>' +
+          '<span><i class="ti ti-cash" aria-hidden="true"></i>' + money(totalValor(r)) + '</span>' +
+        '</div>' +
+        '<div class="rot-card-clients">' + (nomes || '—') + '</div>' +
+        '<div class="rot-card-actions">' +
+          '<button type="button" class="rot-ibtn" title="Abrir" data-rot-act="abrir" data-id="' + esc(r.id) + '"><i class="ti ti-eye" aria-hidden="true"></i></button>' +
+          '<button type="button" class="rot-ibtn" title="Editar rota" data-rot-act="editar-id" data-id="' + esc(r.id) + '"><i class="ti ti-pencil" aria-hidden="true"></i></button>' +
+          '<button type="button" class="rot-ibtn is-del" title="Excluir rota" data-rot-act="excluir-id" data-id="' + esc(r.id) + '"><i class="ti ti-trash" aria-hidden="true"></i></button>' +
+        '</div>';
+      box.appendChild(el);
+    });
+  }
+
+  function renderViewer(){
+    var c = atual();
+    var box = $('rot-viewer');
+    if (!c){ box.hidden = true; return; }
+    box.hidden = false;
+
+    var v = viewObj();
+    var ed = editavel();
+    var kind = c.kind;
+    var st = kind === 'draft' ? '<span class="rot-pill is-rascunho">Não salva</span>' : statusPill(v.status);
+
+    /* Cabeçalho */
+    var h = '<div class="rot-head-main">';
+    if (kind === 'saved') h += '<button type="button" class="rot-ibtn" title="Voltar para a lista" data-rot-act="voltar"><i class="ti ti-arrow-left" aria-hidden="true"></i></button>';
+    if (ed) h += '<input type="text" class="rot-input rot-name-input" id="rot-name" maxlength="80" value="' + esc(v.nome || '') + '" aria-label="Nome da rota">';
+    else h += '<h2 class="rot-title">' + esc(v.nome || 'Rota') + '</h2>';
+    h += st + '</div>';
+
+    var ps = v.paradas || [];
+    var meta = '<span><i class="ti ti-map-pin" aria-hidden="true"></i>' + ps.length + ' entrega' + (ps.length === 1 ? '' : 's') + '</span>';
+    if (v.geomStale) meta += '<span><i class="ti ti-loader-2 rot-spin" aria-hidden="true"></i>Recalculando percurso…</span>';
+    else meta += '<span><i class="ti ti-route" aria-hidden="true"></i>' + (v.distanciaM ? (v.aproximado ? '≈ ' : '') + fmtKm(v.distanciaM) : '—') + '</span>' +
+                 '<span><i class="ti ti-clock" aria-hidden="true"></i>' + (v.duracaoS ? (v.aproximado ? '≈ ' : '') + fmtDur(v.duracaoS) : '—') + '</span>';
+    meta += '<span><i class="ti ti-cash" aria-hidden="true"></i>' + money(totalValor(v)) + '</span>';
+    if (kind === 'saved' && v.status !== 'salva') meta += '<span><i class="ti ti-circle-check" aria-hidden="true"></i>' + feitas(v) + ' de ' + ps.length + ' entregues</span>';
+    if (kind === 'saved'){
+      var dt = 'Criada em ' + fmtDataHora(v.criadaEm || Date.now());
+      if (v.iniciadaEm) dt += ' · iniciada em ' + fmtDataHora(v.iniciadaEm);
+      if (v.finalizadaEm) dt += ' · finalizada em ' + fmtDataHora(v.finalizadaEm);
+      meta += '<span><i class="ti ti-calendar-event" aria-hidden="true"></i>' + dt + '</span>';
+    }
+    h += '<div class="rot-meta">' + meta + '</div>';
+    if (v.aproximado && !v.geomStale) h += '<div class="rot-banner is-info" style="margin:0;"><i class="ti ti-info-circle" aria-hidden="true"></i><span>Não consegui consultar o serviço de rotas pelas ruas agora; a distância e o tempo são estimativas em linha reta.</span></div>';
+
+    /* Botões */
+    var b = '<div class="rot-actions">';
+    var dis = ocupado ? ' disabled' : '';
+    if (kind === 'draft'){
+      b += '<button type="button" class="rot-btn-primary" data-rot-act="salvar-draft"' + dis + '><i class="ti ti-device-floppy" aria-hidden="true"></i>Salvar rota</button>';
+      b += '<button type="button" class="rot-btn" data-rot-act="reotimizar"' + dis + '><i class="ti ti-arrows-shuffle" aria-hidden="true"></i>Reotimizar ordem</button>';
+      b += '<button type="button" class="rot-btn" data-rot-act="maps"><i class="ti ti-brand-google-maps" aria-hidden="true"></i>Abrir no Google Maps</button>';
+      b += '<span class="rot-spacer"></span>';
+      b += '<button type="button" class="rot-btn-danger" data-rot-act="descartar"' + dis + '><i class="ti ti-x" aria-hidden="true"></i>Descartar</button>';
+    } else if (work){
+      b += '<button type="button" class="rot-btn-primary" data-rot-act="salvar-edicao"' + dis + '><i class="ti ti-device-floppy" aria-hidden="true"></i>Salvar alterações</button>';
+      b += '<button type="button" class="rot-btn" data-rot-act="reotimizar"' + dis + '><i class="ti ti-arrows-shuffle" aria-hidden="true"></i>Reotimizar ordem</button>';
+      b += '<span class="rot-spacer"></span>';
+      b += '<button type="button" class="rot-btn" data-rot-act="cancelar-edicao"' + dis + '>Cancelar edição</button>';
+    } else {
+      if (v.status === 'salva') b += '<button type="button" class="rot-btn-primary rot-btn-go" data-rot-act="iniciar"' + dis + '><i class="ti ti-player-play" aria-hidden="true"></i>Iniciar entregas</button>';
+      if (v.status === 'em_andamento') b += '<button type="button" class="rot-btn-primary" data-rot-act="finalizar"' + dis + '><i class="ti ti-flag-check" aria-hidden="true"></i>Finalizar entregas</button>';
+      b += '<button type="button" class="rot-btn" data-rot-act="maps"><i class="ti ti-brand-google-maps" aria-hidden="true"></i>Abrir no Google Maps</button>';
+      b += '<button type="button" class="rot-btn" data-rot-act="editar"' + dis + '><i class="ti ti-pencil" aria-hidden="true"></i>Editar rota</button>';
+      b += '<span class="rot-spacer"></span>';
+      b += '<button type="button" class="rot-btn-danger" data-rot-act="excluir"' + dis + '><i class="ti ti-trash" aria-hidden="true"></i>Excluir rota</button>';
+    }
+    b += '</div>';
+    $('rot-head').innerHTML = h + b;
+
+    var nameEl = $('rot-name');
+    if (nameEl) nameEl.addEventListener('input', function(){ v.nome = nameEl.value; });
+
+    /* Paradas */
+    var s = '';
+    if (v.origem){
+      s += '<div class="rot-point"><i class="ti ti-home-2" aria-hidden="true"></i><span><b>Partida:</b> ' + esc(v.origem.texto) + '</span></div>';
+    }
+    var andamento = (kind === 'saved' && !work && v.status === 'em_andamento');
+    ps.forEach(function(p, i){
+      var tags = '';
+      if (p.clienteCodigo) tags += '<span class="rot-tag">Cód. ' + esc(p.clienteCodigo) + '</span>';
+      if (p.pedidoId) tags += '<span class="rot-tag is-ped">' + esc(p.pedidoId) + '</span>';
+      if (p.lat == null) tags += '<span class="rot-tag is-bad">' + (p.motivo === 'sem-endereco' ? 'Cliente sem endereço' : 'Endereço não localizado') + '</span>';
+      else if (p.precisao === 'bairro' || p.precisao === 'cidade') tags += '<span class="rot-tag is-warn">Localização aproximada (' + esc(p.precisao) + ')</span>';
+      var tools = '';
+      if (ed){
+        tools += '<button type="button" class="rot-ibtn" title="Subir" data-rot-act="subir" data-i="' + i + '"' + (i === 0 ? ' disabled' : '') + '><i class="ti ti-arrow-up" aria-hidden="true"></i></button>';
+        tools += '<button type="button" class="rot-ibtn" title="Descer" data-rot-act="descer" data-i="' + i + '"' + (i === ps.length - 1 ? ' disabled' : '') + '><i class="ti ti-arrow-down" aria-hidden="true"></i></button>';
+        tools += '<button type="button" class="rot-ibtn is-del" title="Remover da rota" data-rot-act="remover" data-i="' + i + '"><i class="ti ti-x" aria-hidden="true"></i></button>';
+      } else if (andamento){
+        tools += '<label class="rot-done"><input type="checkbox" data-rot-act="entregue" data-i="' + i + '"' + (p.entregue ? ' checked' : '') + (ocupado ? ' disabled' : '') + '>Entregue</label>';
+      } else if (p.entregue){
+        tools += '<span class="rot-tag" style="background:#EAF1EC;color:#2E6E44;">Entregue</span>';
+      }
+      var itens = (p.itens || []).map(function(it){
+        return '<li><span>' + esc(it.nome) + ' ×' + esc(it.qtd) + '</span><span>' + money((Number(it.preco) || 0) * (Number(it.qtd) || 0)) + '</span></li>';
+      }).join('') || '<li><span>—</span></li>';
+      s += '<article class="rot-stop' + (p.entregue ? ' is-entregue' : '') + (p.lat == null ? ' is-nao-loc' : '') + '" data-rot-stop="' + i + '">' +
+        '<div class="rot-stop-num" data-rot-act="foco" data-i="' + i + '" title="Ver no mapa">' + (p.entregue ? '<i class="ti ti-check" aria-hidden="true"></i>' : (i + 1)) + '</div>' +
+        '<div class="rot-stop-body">' +
+          '<div class="rot-stop-top"><div><div class="rot-stop-name">' + esc(p.razaoSocial) + '</div><div class="rot-stop-tags">' + tags + '</div></div>' +
+            '<div class="rot-stop-tools">' + tools + '</div></div>' +
+          '<div class="rot-stop-addr"><i class="ti ti-map-pin" aria-hidden="true"></i><span>' + (esc(p.enderecoTexto) || 'Sem endereço cadastrado') + '</span></div>' +
+          (p.obsEntrega ? '<div class="rot-stop-obs"><b>Obs. de entrega:</b> ' + esc(p.obsEntrega) + '</div>' : '') +
+          '<div class="rot-stop-items"><div class="rot-stop-items-title">Itens do pedido</div><ul>' + itens + '</ul></div>' +
+          '<div class="rot-stop-foot"><span>Condição de pagamento: <b>' + esc(p.pagamento) + '</b></span><span class="rot-stop-total">' + money(p.total) + '</span></div>' +
+        '</div></article>';
+    });
+    if (v.origem && v.voltar){
+      s += '<div class="rot-point"><i class="ti ti-arrow-back-up" aria-hidden="true"></i><span><b>Retorno</b> ao ponto de partida</span></div>';
+    }
+    if (ed){
+      var emRota = {};
+      ps.forEach(function(p){ emRota[p.pedidoDocId || p.pedidoId] = true; });
+      var disp = (window.__crmPedidos || []).filter(function(p){ return p.status === STATUS_EM_ENTREGA && !emRota[pedKey(p)]; });
+      var ativas = pedidosEmRotasAtivas();
+      s += '<div class="rot-add">';
+      if (disp.length){
+        s += '<select class="rot-input" id="rot-add-sel">' + disp.map(function(p){
+          return '<option value="' + esc(pedKey(p)) + '">' + esc(p.id) + ' — ' + esc(p.clienteNome) + ' (' + money(p.total) + ')' + (ativas[pedKey(p)] ? ' · já em outra rota' : '') + '</option>';
+        }).join('') + '</select>' +
+        '<button type="button" class="rot-btn" data-rot-act="adicionar"' + dis + '><i class="ti ti-plus" aria-hidden="true"></i>Adicionar pedido</button>';
+      } else {
+        s += '<span class="rot-add-hint"><i class="ti ti-info-circle" aria-hidden="true"></i> Nenhum outro pedido com status “Em entrega” para adicionar.</span>';
+      }
+      s += '</div>';
+    }
+    if (!ps.length) s += '<div class="rot-empty"><i class="ti ti-package-off" aria-hidden="true"></i><p>Esta rota não tem entregas.</p></div>';
+    $('rot-stops').innerHTML = s;
+
+    desenharMapa(v);
+  }
+
+  /* ---------- Mapa ---------- */
+  function iniciarMapa(){
+    if (map) return;
+    map = L.map($('rot-map'), { zoomControl: true }).setView([-23.55, -46.63], 10);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+    }).addTo(map);
+    layer = L.layerGroup().addTo(map);
+  }
+  function pinIcon(txt, cls){
+    return L.divIcon({ className: '', html: '<div class="rot-pin ' + (cls || '') + '">' + txt + '</div>', iconSize: [28, 28], iconAnchor: [14, 14], popupAnchor: [0, -14] });
+  }
+  function desenharMapa(v){
+    var sig = [selectedId || 'draft', v.geomStale ? 's' : 'f', (v.geom || '').length, v.distanciaM || 0,
+      (v.paradas || []).map(function(p){ return p.pedidoDocId + (p.entregue ? '!' : '') + (p.lat != null ? '' : '?'); }).join(',')].join('|');
+    if (sig === mapSig) return;
+    mapSig = sig;
+    setTimeout(function(){
+      iniciarMapa();
+      map.invalidateSize();
+      layer.clearLayers(); markers = {};
+      var bounds = [];
+
+      var linha = null;
+      if (v.geom && !v.geomStale){
+        linha = decodePoly(v.geom);
+      } else {
+        linha = pontosRota(v).map(function(p){ return [p.lat, p.lng]; });
+      }
+      if (linha && linha.length > 1){
+        L.polyline(linha, { color: '#841515', weight: 4, opacity: .8, dashArray: (v.geom && !v.geomStale) ? null : '6 8' }).addTo(layer);
+        linha.forEach(function(p){ bounds.push(p); });
+      }
+      if (v.origem && v.origem.lat != null){
+        L.marker([v.origem.lat, v.origem.lng], { icon: pinIcon('<i class="ti ti-home-2" aria-hidden="true"></i>', 'is-origin'), title: 'Partida' })
+          .bindPopup('<b>Partida</b><br>' + esc(v.origem.texto)).addTo(layer);
+        bounds.push([v.origem.lat, v.origem.lng]);
+      }
+      (v.paradas || []).forEach(function(p, i){
+        if (p.lat == null) return;
+        var m = L.marker([p.lat, p.lng], { icon: pinIcon(p.entregue ? '<i class="ti ti-check" aria-hidden="true"></i>' : (i + 1), p.entregue ? 'is-done' : ''), title: p.razaoSocial })
+          .bindPopup('<div class="mapc-pop-name">' + (i + 1) + '. ' + esc(p.razaoSocial) + '</div><div class="mapc-pop-row">' + esc(p.enderecoTexto) + '</div>' +
+            '<a class="mapc-pop-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + p.lat + ',' + p.lng + '">Abrir no Google Maps</a>')
+          .addTo(layer);
+        m.on('click', function(){ focarCard(i, false); });
+        markers[i] = m;
+        bounds.push([p.lat, p.lng]);
+      });
+      if (bounds.length) map.fitBounds(bounds, { padding: [34, 34], maxZoom: 16 });
+    }, 60);
+  }
+  function focarCard(i, mover){
+    document.querySelectorAll('.rot-stop.is-focus').forEach(function(el){ el.classList.remove('is-focus'); });
+    var card = document.querySelector('.rot-stop[data-rot-stop="' + i + '"]');
+    if (card){ card.classList.add('is-focus'); if (!mover) card.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    if (mover && markers[i]){ map.setView(markers[i].getLatLng(), Math.max(map.getZoom(), 15)); markers[i].openPopup(); }
+  }
+
+  /* ---------- Ações ---------- */
+  function setStatusGen(html, erro, spin){
+    var el = $('rot-gen-status');
+    el.className = 'rot-gen-status' + (erro ? ' is-error' : '');
+    el.innerHTML = html ? ((spin ? '<i class="ti ti-loader-2 rot-spin" aria-hidden="true"></i>' : (erro ? '<i class="ti ti-alert-circle" aria-hidden="true"></i>' : '')) + '<span>' + html + '</span>') : '';
+  }
+
+  function nomePadrao(){
+    var hoje = fmtData(Date.now());
+    var n = rotas.filter(function(r){ return r.criadaEm && fmtData(r.criadaEm) === hoje; }).length + 1;
+    return 'Rota ' + hoje + ' (' + n + ')';
+  }
+
+  async function gerar(){
+    if (gerando) return;
+    gerando = true; $('rot-gerar').disabled = true;
+    gravarPrefs();
+    try {
+      var incl = $('rot-incluir-ativas').checked;
+      var lista = elegiveis(incl);
+      if (!lista.length){
+        draft = null; mapSig = '';
+        setStatusGen('Não há pedidos com status “Em entrega” para roteirizar.', true);
+        return;
+      }
+      setStatusGen('Localizando o ponto de partida…', false, true);
+      var origem = await resolverOrigem();
+      var voltar = !!$('rot-voltar').checked;
+
+      var paradas = [];
+      for (var i = 0; i < lista.length; i++){
+        setStatusGen('Localizando endereços dos clientes (' + (i + 1) + ' de ' + lista.length + ')…', false, true);
+        paradas.push(await montarParada(lista[i]));
+      }
+      setStatusGen('Calculando o menor caminho…', false, true);
+      var ordenadas = await ordenarParadas(paradas, origem, voltar ? origem : null);
+
+      var d = { nome: nomePadrao(), status: 'salva', criadaEm: Date.now(), origem: origem, voltar: voltar,
+                paradas: ordenadas, sig: sigPedidos(lista) };
+      await calcRota(d);
+      draft = d; mapSig = ''; selectedId = null; work = null; tab = 'nova';
+
+      var sem = ordenadas.filter(function(s){ return s.lat == null; }).length;
+      setStatusGen(sem ? ('Rota gerada. <b>' + sem + '</b> endereço' + (sem > 1 ? 's' : '') + ' não ' + (sem > 1 ? 'foram localizados' : 'foi localizado') + ' e ficaram no final da lista.') : 'Rota gerada com ' + ordenadas.length + ' entrega' + (ordenadas.length > 1 ? 's' : '') + '. Confira e clique em “Salvar rota”.');
+    } catch(e){
+      setStatusGen(esc(e.message || 'Não foi possível gerar a rota.'), true);
+    } finally {
+      gerando = false; $('rot-gerar').disabled = false;
+      render();
+    }
+  }
+
+  function agendarRecalc(){
+    var v = viewObj(); if (!v) return;
+    v.geomStale = true;
+    clearTimeout(recalcTimer);
+    recalcTimer = setTimeout(async function(){
+      var alvo = viewObj();
+      if (alvo !== v) return;
+      await calcRota(v);
+      if (viewObj() === v){ mapSig = ''; renderViewer(); }
+    }, 800);
+  }
+
+  async function reotimizar(){
+    var v = viewObj(); if (!v) return;
+    ocupado = true; renderViewer();
+    try {
+      var ps = v.paradas.slice();
+      var fixas = ps.filter(function(p){ return p.entregue; });
+      var resto = ps.filter(function(p){ return !p.entregue; });
+      var ult = null;
+      for (var i = fixas.length - 1; i >= 0; i--){ if (fixas[i].lat != null){ ult = fixas[i]; break; } }
+      var start = ult ? { lat: ult.lat, lng: ult.lng } : (v.origem && v.origem.lat != null ? v.origem : null);
+      var end = (v.origem && v.voltar) ? v.origem : null;
+      var novas = await ordenarParadas(resto, start, end);
+      v.paradas = fixas.concat(novas);
+      await calcRota(v);
+    } finally { ocupado = false; mapSig = ''; renderViewer(); }
+  }
+
+  async function adicionarPedido(){
+    var v = viewObj(); var sel = $('rot-add-sel'); if (!v || !sel) return;
+    var ped = (window.__crmPedidos || []).find(function(p){ return pedKey(p) === sel.value; });
+    if (!ped) return;
+    ocupado = true; renderViewer();
+    try {
+      var s = await montarParada(ped);
+      v.paradas.push(s);
+      v.geomStale = true;
+      await calcRota(v);
+    } finally { ocupado = false; mapSig = ''; renderViewer(); }
+  }
+
+  async function salvarDraft(){
+    if (!draft || ocupado) return;
+    var nome = ($('rot-name') ? $('rot-name').value : draft.nome).trim() || nomePadrao();
+    ocupado = true; renderViewer();
+    try {
+      if (draft.geomStale) await calcRota(draft);
+      var obj = { nome: nome, status: 'salva', criadaEm: Date.now(), origem: draft.origem || null, voltar: !!draft.voltar,
+                  distanciaM: draft.distanciaM || 0, duracaoS: draft.duracaoS || 0, geom: draft.geom || '', aproximado: !!draft.aproximado,
+                  paradas: draft.paradas };
+      var id = await dbAdd(obj);
+      if (!rotas.some(function(r){ return r.id === id; })) rotas.unshift(Object.assign({ id: id }, limpo(obj)));
+      draft = null; mapSig = '';
+      setStatusGen('');
+      tab = 'salvas'; selectedId = id; work = null;
+    } catch(e){
+      alert('Erro ao salvar a rota: ' + (e.message || e));
+    } finally { ocupado = false; render(); window.scrollTo(0, 0); }
+  }
+
+  async function salvarEdicao(){
+    if (!work || ocupado) return;
+    var nome = ($('rot-name') ? $('rot-name').value : work.nome).trim();
+    if (!nome){ alert('Dê um nome à rota.'); return; }
+    ocupado = true; renderViewer();
+    try {
+      if (work.geomStale) await calcRota(work);
+      await dbUpdate(selectedId, { nome: nome, origem: work.origem || null, voltar: !!work.voltar, paradas: work.paradas,
+        distanciaM: work.distanciaM || 0, duracaoS: work.duracaoS || 0, geom: work.geom || '', aproximado: !!work.aproximado,
+        atualizadaEm: Date.now() });
+      var r = rotas.find(function(x){ return x.id === selectedId; });
+      if (r) Object.assign(r, { nome: nome, paradas: work.paradas, distanciaM: work.distanciaM, duracaoS: work.duracaoS, geom: work.geom, aproximado: work.aproximado });
+      work = null; mapSig = '';
+    } catch(e){
+      alert('Erro ao salvar as alterações: ' + (e.message || e));
+    } finally { ocupado = false; render(); }
+  }
+
+  async function mudarStatus(novo){
+    var c = atual(); if (!c || c.kind !== 'saved') return;
+    var campos = { status: novo };
+    if (novo === 'em_andamento') campos.iniciadaEm = Date.now();
+    if (novo === 'concluida') campos.finalizadaEm = Date.now();
+    ocupado = true; renderViewer();
+    try {
+      await dbUpdate(c.rota.id, campos);
+      Object.assign(c.rota, campos);
+    } finally { ocupado = false; render(); }
+  }
+
+  async function excluirRota(id){
+    var r = rotas.find(function(x){ return x.id === id; });
+    if (!r) return;
+    if (!window.confirm('Excluir a rota "' + (r.nome || 'Rota') + '"? Essa ação não pode ser desfeita.\n\nOs pedidos não serão alterados.')) return;
+    await dbDelete(id);
+    rotas = rotas.filter(function(x){ return x.id !== id; });
+    if (selectedId === id){ selectedId = null; work = null; mapSig = ''; }
+    render();
+  }
+
+  async function marcarEntregue(i, ok){
+    var c = atual(); if (!c || c.kind !== 'saved' || work) return;
+    var r = c.rota;
+    var ps = clone(r.paradas);
+    if (!ps[i]) return;
+    ps[i].entregue = !!ok;
+    ps[i].entregueEm = ok ? Date.now() : null;
+    r.paradas = ps;           // atualiza na hora; o Firestore confirma em seguida
+    mapSig = ''; render();
+    await dbUpdate(r.id, { paradas: ps });
+  }
+
+  function abrirMaps(){
+    var v = viewObj(); if (!v) return;
+    var pts = pontosRota(v);
+    if (!pts.length) return;
+    window.open('https://www.google.com/maps/dir/' + pts.map(function(p){ return p.lat + ',' + p.lng; }).join('/'), '_blank', 'noopener');
+  }
+
+  /* ---------- Eventos ---------- */
+  view.addEventListener('click', function(e){
+    var tabBtn = e.target.closest('[data-rot-tab]');
+    if (tabBtn){
+      var alvo = tabBtn.getAttribute('data-rot-tab');
+      if (alvo === 'salvas' && tab !== 'salvas'){ work = null; }
+      if (alvo !== tab){ tab = alvo; if (tab === 'salvas') selectedId = null; mapSig = ''; render(); }
+      else if (tab === 'salvas' && selectedId){ selectedId = null; work = null; mapSig = ''; render(); }
+      return;
+    }
+    var chip = e.target.closest('[data-rot-filtro]');
+    if (chip){ filtro = chip.getAttribute('data-rot-filtro'); renderLista(); return; }
+
+    var btn = e.target.closest('[data-rot-act]');
+    if (btn){
+      if (btn.disabled) return;
+      var act = btn.getAttribute('data-rot-act');
+      var i = parseInt(btn.getAttribute('data-i'), 10);
+      var id = btn.getAttribute('data-id');
+      var v = viewObj();
+      switch (act){
+        case 'abrir':       e.stopPropagation(); selectedId = id; work = null; mapSig = ''; render(); window.scrollTo(0, 0); return;
+        case 'editar-id':   e.stopPropagation(); selectedId = id; work = clone(rotas.find(function(x){ return x.id === id; })); mapSig = ''; render(); window.scrollTo(0, 0); return;
+        case 'excluir-id':  e.stopPropagation(); excluirRota(id); return;
+        case 'voltar':      selectedId = null; work = null; mapSig = ''; render(); return;
+        case 'editar':      work = clone(atual().rota); mapSig = ''; render(); return;
+        case 'cancelar-edicao': work = null; mapSig = ''; render(); return;
+        case 'salvar-edicao': salvarEdicao(); return;
+        case 'salvar-draft': salvarDraft(); return;
+        case 'descartar':
+          if (window.confirm('Descartar esta rota? Ela ainda não foi salva.')){ draft = null; mapSig = ''; setStatusGen(''); render(); }
+          return;
+        case 'iniciar':     mudarStatus('em_andamento'); return;
+        case 'finalizar': {
+          var r = atual().rota, pend = (r.paradas || []).length - feitas(r);
+          var msg = 'Finalizar as entregas desta rota?' + (pend > 0 ? '\n\nAinda há ' + pend + ' entrega' + (pend > 1 ? 's' : '') + ' sem marcação de "Entregue".' : '');
+          if (window.confirm(msg)) mudarStatus('concluida');
+          return;
+        }
+        case 'excluir':     excluirRota(atual().rota.id); return;
+        case 'reotimizar':  reotimizar(); return;
+        case 'adicionar':   adicionarPedido(); return;
+        case 'maps':        abrirMaps(); return;
+        case 'subir':
+        case 'descer': {
+          var j = act === 'subir' ? i - 1 : i + 1;
+          if (!v || j < 0 || j >= v.paradas.length) return;
+          var t = v.paradas[i]; v.paradas[i] = v.paradas[j]; v.paradas[j] = t;
+          mapSig = ''; agendarRecalc(); renderViewer(); return;
+        }
+        case 'remover':
+          if (!v) return;
+          v.paradas.splice(i, 1);
+          mapSig = ''; agendarRecalc(); renderViewer(); return;
+        case 'foco': focarCard(i, true); return;
+      }
+      return;
+    }
+    var card = e.target.closest('[data-rot-open]');
+    if (card){ selectedId = card.getAttribute('data-rot-open'); work = null; mapSig = ''; render(); window.scrollTo(0, 0); }
+  });
+
+  view.addEventListener('change', function(e){
+    var cb = e.target.closest('input[data-rot-act="entregue"]');
+    if (cb) marcarEntregue(parseInt(cb.getAttribute('data-i'), 10), cb.checked);
+    if (e.target.id === 'rot-voltar' || e.target.id === 'rot-incluir-ativas'){ gravarPrefs(); renderNovaInfo(); }
+  });
+  $('rot-busca').addEventListener('input', renderLista);
+  $('rot-gerar').addEventListener('click', gerar);
+
+  /* ---------- Inicialização ---------- */
+  var prefs = lerPrefs();
+    $('rot-voltar').checked = !!prefs.voltar;
+  $('rot-incluir-ativas').checked = !!prefs.incluir;
+
+  iniciarStore();
+  render();
+
+  /* Ao abrir a página */
+  new MutationObserver(function(){
+    if (view.classList.contains('is-visible')){ mapSig = ''; render(); if (map) setTimeout(function(){ map.invalidateSize(); }, 80); }
+  }).observe(view, { attributes: true, attributeFilter: ['class'] });
+
+  /* Acompanha mudanças de status dos pedidos enquanto a página está aberta */
+  var ultimaSig = '';
+  setInterval(function(){
+    if (!view.classList.contains('is-visible') || gerando) return;
+    var s = sigPedidos(elegiveis(true)) + '#' + (window.__crmPedidos || []).length;
+    if (s !== ultimaSig){ ultimaSig = s; renderNovaInfo(); if (editavel()) renderViewer(); }
+  }, 1500);
+  window.addEventListener('resize', function(){ if (map) map.invalidateSize(); });
 })();
 </script>
 

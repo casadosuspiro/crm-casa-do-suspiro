@@ -3016,7 +3016,7 @@
 
         <div class="panel" style="margin-bottom:14px;">
           <div class="panel-head">
-            <h3>Produtos mais pedidos</h3>
+            <h3>Produtos vendidos</h3>
             <span class="tag" id="rel-produtos-tag">no período</span>
           </div>
           <div class="list-rows" id="rel-top-produtos-list"></div>
@@ -5380,6 +5380,33 @@
     });
   }
 
+  /* Entregue (status 4): soma os itens ao estoque. Ao sair de "Entregue", desfaz essa soma.
+     O campo estoqueEntregue no pedido controla isso e evita somar/subtrair duas vezes. */
+  function adicionarEstoqueEntrega(ped){
+    if (!ped) return;
+    var entrando = ped.status === 4 && !ped.estoqueEntregue;
+    var saindo = ped.status !== 4 && ped.estoqueEntregue;
+    if (!entrando && !saindo) return;
+    ped.estoqueEntregue = entrando;
+    var fsM = window.__fsModules;
+    (ped.itens||[]).forEach(function(item){
+      var p = produtos.find(function(x){ return x.id===item.prodId; });
+      if (!p) return;
+      var qtd = item.qtd||0;
+      var novaQtd = (p.qtd||0) + (entrando ? qtd : -qtd);
+      p.qtd = novaQtd;
+      fsM.updateDoc(fsM.doc(window.__db,'produtos', item.prodId), { qtd: novaQtd })
+        .catch(function(err){ console.warn('Estoque err:', err); });
+      fsM.addDoc(fsM.collection(window.__db,'estoque_historico'), {
+        prodId:item.prodId, tipo: entrando ? 'add' : 'remove', qtd:qtd,
+        obs: (entrando ? 'Entrega pedido ' : 'Estorno da entrega do pedido ') + ped.id, data:Date.now()
+      }).catch(function(err){ console.warn('Historico err:', err); });
+    });
+    fsM.updateDoc(fsM.doc(window.__db,'pedidos',ped.docId), { estoqueEntregue: entrando })
+      .catch(function(err){ console.warn('Erro ao salvar flag estoque:', err); });
+    if (window.__estqRender) window.__estqRender();
+  }
+
   document.getElementById('pedidos-search').addEventListener('input', renderPedidos);
 
   document.getElementById('pedidos-tbody').addEventListener('change', function(e){
@@ -5403,6 +5430,7 @@
         sel.className='ped-status-select '+statusClasses[p.status];
         var { doc, updateDoc } = window.__fsModules;
         updateDoc(doc(window.__db,'pedidos',p.docId),{status:p.status}).catch(function(err){ console.warn('Erro ao salvar status:', err); });
+        adicionarEstoqueEntrega(p);
         renderKanban();
         renderDashboard();
       }
@@ -5590,6 +5618,7 @@
           ped.status = targetStatus;
           var { doc, updateDoc } = window.__fsModules;
           updateDoc(doc(window.__db,'pedidos',ped.docId),{status:targetStatus}).catch(function(err){ console.warn('Erro ao salvar status:', err); });
+          adicionarEstoqueEntrega(ped);
           renderKanban();
           renderPedidos();
           renderDashboard();
@@ -5874,22 +5903,28 @@
     if (sortedProd.length === 0){
       listEl.innerHTML = '<div style="text-align:center;padding:30px 0;color:var(--coffee-faint);font-size:13px;">Nenhum pedido no período.</div>';
     } else {
-      var top5 = sortedProd.slice(0, 5);
-      var maxQ = prodCount[top5[0]];
+      var maxQ = prodCount[sortedProd[0]];
+      var totalCaixas = 0;
       var cores = ['var(--rose-deep)', 'var(--gold)', '#6B469C', '#2E8B4F', '#0369A1'];
-      listEl.innerHTML = top5.map(function(nome, idx){
-        var pct = Math.round((prodCount[nome] / maxQ) * 100);
+      listEl.innerHTML = sortedProd.map(function(nome, idx){
+        totalCaixas += prodCount[nome];
+        var pct = maxQ ? Math.round((prodCount[nome] / maxQ) * 100) : 0;
         return '<div class="list-row">' +
           '<span style="font-size:12px;font-weight:600;color:var(--coffee-faint);min-width:16px;">' + (idx + 1) + '</span>' +
           '<div style="flex:1;min-width:0;">' +
             '<div style="font-size:12.5px;font-weight:500;color:var(--coffee);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + nome + '</div>' +
             '<div style="height:6px;border-radius:4px;background:var(--cream-deep);margin-top:4px;">' +
-              '<div style="height:100%;border-radius:4px;background:' + cores[idx] + ';width:' + pct + '%;"></div>' +
+              '<div style="height:100%;border-radius:4px;background:' + cores[idx % cores.length] + ';width:' + pct + '%;"></div>' +
             '</div>' +
           '</div>' +
           '<span style="font-size:12px;font-weight:600;color:var(--coffee);min-width:28px;text-align:right;">' + prodCount[nome] + '</span>' +
         '</div>';
-      }).join('');
+      }).join('') +
+      '<div class="list-row" style="border-top:1px solid var(--line-strong);margin-top:4px;">' +
+        '<span style="min-width:16px;"></span>' +
+        '<div style="flex:1;min-width:0;font-size:13px;font-weight:600;color:var(--coffee);">Total de caixas vendidas</div>' +
+        '<span style="font-size:13px;font-weight:600;color:var(--rose-deep);min-width:28px;text-align:right;">' + totalCaixas + '</span>' +
+      '</div>';
     }
 
     /* ---- ranking por cliente ---- */

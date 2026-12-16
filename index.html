@@ -2680,6 +2680,15 @@
           <button type="button" class="mapc-btn" id="mapc-fit"><i class="ti ti-focus-2" aria-hidden="true"></i>Ver todos</button>
           <button type="button" class="mapc-btn" id="mapc-refresh" title="Tentar localizar novamente os endereços pendentes"><i class="ti ti-refresh" aria-hidden="true"></i>Atualizar</button>
         </div>
+        <div class="mapc-toolbar" id="mapc-cep-bar">
+          <div class="clients-search">
+            <i class="ti ti-map-pin" aria-hidden="true"></i>
+            <input type="text" id="mapc-cep" inputmode="numeric" maxlength="9" placeholder="Digite um CEP para ver o revendedor mais próximo...">
+          </div>
+          <button type="button" class="mapc-btn" id="mapc-cep-go"><i class="ti ti-search" aria-hidden="true"></i>Buscar CEP</button>
+          <button type="button" class="mapc-btn" id="mapc-cep-clear" style="display:none;"><i class="ti ti-x" aria-hidden="true"></i>Limpar CEP</button>
+        </div>
+        <p class="results-count" id="mapc-cep-msg" style="display:none;"></p>
         <p class="results-count" id="mapc-status">Carregando clientes…</p>
         <div class="mapc-layout">
           <div class="mapc-map-wrap"><div id="mapc-map"></div></div>
@@ -6540,6 +6549,9 @@
   var userMoved = false;
   var running = false;
   var lastSig = '';
+  var cepAtivo = null;   // { ids, dist, lat, lng, cep } quando há consulta por CEP
+  var cepMarker = null, cepLines = null;
+  var CEP_QTD = 3;   // quantos revendedores mais próximos mostrar
   var CACHE_KEY = 'crm_mapa_geocache_v2';
   var cache = {};
   try { cache = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}') || {}; } catch(e){ cache = {}; }
@@ -6756,6 +6768,7 @@
 
   /* ---------- Filtro + lista ---------- */
   function casa(c, termo){
+    if (cepAtivo && cepAtivo.ids.indexOf(c.id) === -1) return false;   // busca por CEP: somente os revendedores mais próximos
     if (!termo) return true;
     var a = enderecoDe(c) || {};
     return [nomeDe(c), c.codigo, c.responsavel, a.bairro, a.cidade, a.rua]
@@ -6787,7 +6800,7 @@
       listEl.innerHTML = '<div class="mapc-empty">' + (clientes.length ? 'Nenhum cliente encontrado para essa busca.' : 'Nenhum cliente cadastrado.') + '</div>';
       return;
     }
-    visiveis.slice().sort(function(a, b){ return nomeDe(a).localeCompare(nomeDe(b), 'pt-BR'); }).forEach(function(c){
+    visiveis.slice().sort(function(a, b){ if (cepAtivo) return cepAtivo.ids.indexOf(a.id) - cepAtivo.ids.indexOf(b.id); return nomeDe(a).localeCompare(nomeDe(b), 'pt-BR'); }).forEach(function(c){
       var m = markers[c.id], a = enderecoDe(c) || {};
       var sub = [a.bairro, a.cidade].filter(Boolean).join(' – ') || 'Endereço não informado';
       var div = document.createElement('div');
@@ -6842,8 +6855,9 @@
       else if (!attempted[k]) fila.push({ c: c, a: a, k: k });
       else if (markers[c.id]){ group.removeLayer(markers[c.id].marker); delete markers[c.id]; }
     });
+    if (cepAtivo) recalcularCep();
     renderizar();
-    if (!userMoved) enquadrar();
+    if (!userMoved && !cepAtivo) enquadrar();
 
     if (!fila.length) return;
     running = true; renderizar();
@@ -6855,9 +6869,153 @@
       renderizar();
     }
     running = false;
+    if (cepAtivo) recalcularCep();
     renderizar();
-    if (!userMoved) enquadrar();
+    if (!userMoved && !cepAtivo) enquadrar();
   }
+
+  /* ---------- Busca por CEP: revendedor mais próximo ---------- */
+  var cepInput = document.getElementById('mapc-cep');
+  var cepGo = document.getElementById('mapc-cep-go');
+  var cepClear = document.getElementById('mapc-cep-clear');
+  var cepMsg = document.getElementById('mapc-cep-msg');
+
+  var CEP_PIN_SVG =
+    '<svg class="mapc-pin" width="30" height="40" viewBox="0 0 30 40" xmlns="http://www.w3.org/2000/svg">' +
+    '<path d="M15 1C7.3 1 1 7.2 1 14.8 1 25 15 39 15 39s14-14 14-24.2C29 7.2 22.7 1 15 1z" fill="#1F5FBF" stroke="#FFFDF9" stroke-width="2"/>' +
+    '<circle cx="15" cy="14.5" r="5.2" fill="#FFFDF9"/></svg>';
+
+  function mostrarMsg(t, erro){
+    cepMsg.style.display = t ? '' : 'none';
+    cepMsg.textContent = t || '';
+    cepMsg.style.color = erro ? '#9B2C2C' : '';
+  }
+  function distKm(a, b){
+    var R = 6371, rad = Math.PI / 180;
+    var dLat = (b.lat - a.lat) * rad, dLng = (b.lng - a.lng) * rad;
+    var x = Math.sin(dLat/2)*Math.sin(dLat/2) + Math.cos(a.lat*rad)*Math.cos(b.lat*rad)*Math.sin(dLng/2)*Math.sin(dLng/2);
+    return 2 * R * Math.asin(Math.sqrt(x));
+  }
+  function fmtKm(km){ return km < 1 ? Math.round(km * 1000) + ' m' : km.toFixed(1).replace('.', ',') + ' km'; }
+  function fmtCep(d){ return d.replace(/(\d{5})(\d{3})/, '$1-$2'); }
+
+  /* coordenadas do CEP digitado: mesmo método usado nos pins dos clientes
+     (ViaCEP → rua/bairro no OpenStreetMap), com BrasilAPI e cidade só como último recurso */
+  async function coordenadasDoCep(digitos){
+    var oficial = await viaCep(digitos);
+    var res = null;
+    if (oficial){
+      var estado = UF_NOMES[oficial.uf] || oficial.uf || '';
+      var base = { cidade: oficial.localidade, uf: oficial.uf };
+      var desc = [oficial.logradouro, oficial.bairro, oficial.localidade + '/' + oficial.uf].filter(Boolean).join(' – ');
+      if (oficial.logradouro){
+        res = await nominatimBusca({ street: oficial.logradouro, city: oficial.localidade, state: estado, country: 'Brasil' }, base);
+        if (res) res.nivel = 'rua';
+        if (!res){
+          res = await nominatimBusca({ q: [oficial.logradouro, oficial.bairro, oficial.localidade, estado, 'Brasil'].filter(Boolean).join(', ') }, base);
+          if (res) res.nivel = 'rua';
+        }
+      }
+      if (!res){
+        var b = await porCep(digitos);
+        if (b){ res = { lat: b.lat, lng: b.lng, nivel: 'rua' }; }
+      }
+      if (!res && oficial.bairro){
+        res = await nominatimBusca({ q: [oficial.bairro, oficial.localidade, estado, 'Brasil'].join(', ') }, base);
+        if (res) res.nivel = 'bairro';
+      }
+      if (!res && oficial.localidade){
+        res = await nominatimBusca({ city: oficial.localidade, state: estado, country: 'Brasil' }, base);
+        if (res) res.nivel = 'cidade';
+      }
+      if (res) res.desc = desc;
+      return res;
+    }
+    var r = await porCep(digitos);
+    return r ? { lat: r.lat, lng: r.lng, nivel: 'rua', desc: '' } : null;
+  }
+
+  function maisProximo(pt, n){
+    var lista = Object.keys(markers).map(function(id){
+      var ll = markers[id].marker.getLatLng();
+      return { id: id, km: distKm(pt, { lat: ll.lat, lng: ll.lng }) };
+    });
+    lista.sort(function(a, b){ return a.km - b.km; });
+    return lista.slice(0, n || CEP_QTD);
+  }
+
+  function desenharCep(){
+    if (!cepAtivo || !map) return;
+    if (cepMarker) map.removeLayer(cepMarker);
+    if (cepLines) map.removeLayer(cepLines);
+    cepMarker = L.marker([cepAtivo.lat, cepAtivo.lng], {
+      icon: L.divIcon({ className:'', html: CEP_PIN_SVG, iconSize:[30,40], iconAnchor:[15,39], popupAnchor:[0,-34], tooltipAnchor:[0,-34] }),
+      title: 'CEP ' + fmtCep(cepAtivo.cep), zIndexOffset: 1000
+    }).addTo(map);
+    cepMarker.bindPopup('<div class="mapc-pop-name">CEP consultado</div><div class="mapc-pop-row">' + esc(fmtCep(cepAtivo.cep)) + '</div>', { maxWidth: 290 });
+    cepLines = L.layerGroup(cepAtivo.ids.map(function(id, k){
+      return L.polyline([[cepAtivo.lat, cepAtivo.lng], markers[id].marker.getLatLng()], { color:'#1F5FBF', weight: k === 0 ? 2.5 : 1.5, opacity: k === 0 ? .8 : .5, dashArray:'6 6' });
+    })).addTo(map);
+  }
+
+  /* recalcula os mais próximos (ex.: quando novos pins terminam de ser localizados) */
+  function recalcularCep(){
+    if (!cepAtivo) return;
+    var lista = maisProximo(cepAtivo);
+    if (!lista.length) return;
+    cepAtivo.ids = lista.map(function(x){ return x.id; });
+    cepAtivo.dist = {}; lista.forEach(function(x){ cepAtivo.dist[x.id] = x.km; });
+    desenharCep();
+    var aprox = (cepAtivo.nivel !== 'rua' ? ' · atenção: CEP localizado só pelo ' + cepAtivo.nivel + ', resultado aproximado' : '');
+    mostrarMsg('CEP ' + fmtCep(cepAtivo.cep) + (cepAtivo.desc ? ' (' + cepAtivo.desc + ')' : '') + ' · mais próximos: ' +
+      lista.map(function(x, k){ return (k + 1) + 'º ' + nomeDe(markers[x.id].c) + ' (' + fmtKm(x.km) + ')'; }).join(' · ') +
+      ' · distâncias em linha reta' + aprox);
+  }
+
+  function limparCep(){
+    cepAtivo = null;
+    if (cepMarker){ map.removeLayer(cepMarker); cepMarker = null; }
+    if (cepLines){ map.removeLayer(cepLines); cepLines = null; }
+    cepClear.style.display = 'none';
+    mostrarMsg('');
+    renderizar();
+    userMoved = false; enquadrar();
+  }
+
+  async function buscarCep(){
+    var digitos = (cepInput.value || '').replace(/\D/g, '');
+    if (digitos.length !== 8){ mostrarMsg('Digite um CEP válido com 8 dígitos.', true); return; }
+    iniciarMapa();
+    if (!Object.keys(markers).length){ mostrarMsg('Ainda não há revendedores localizados no mapa. Aguarde a localização dos endereços e tente novamente.', true); return; }
+    cepGo.disabled = true;
+    mostrarMsg('Localizando o CEP ' + fmtCep(digitos) + '…');
+    var pt = null;
+    try { pt = await coordenadasDoCep(digitos); } catch(e){ pt = null; }
+    cepGo.disabled = false;
+    if (!pt){ mostrarMsg('Não foi possível localizar o CEP ' + fmtCep(digitos) + '. Confira o número e tente novamente.', true); return; }
+    cepAtivo = { ids: [], dist: {}, lat: pt.lat, lng: pt.lng, cep: digitos, desc: pt.desc || '', nivel: pt.nivel || 'rua' };
+    cepClear.style.display = '';
+    userMoved = true;
+    recalcularCep();
+    renderizar();
+    var pts = [[pt.lat, pt.lng]];
+    cepAtivo.ids.forEach(function(id){
+      var m = markers[id];
+      if (!group.hasLayer(m.marker)) group.addLayer(m.marker);
+      pts.push(m.marker.getLatLng());
+    });
+    map.fitBounds(L.latLngBounds(pts), { padding: [80, 80], maxZoom: 16 });
+    var primeiro = markers[cepAtivo.ids[0]];
+    setTimeout(function(){ primeiro.marker.openPopup(); }, 400);
+  }
+
+  cepInput.addEventListener('input', function(){
+    var d = cepInput.value.replace(/\D/g, '').slice(0, 8);
+    cepInput.value = d.length > 5 ? d.slice(0, 5) + '-' + d.slice(5) : d;
+  });
+  cepInput.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); buscarCep(); } });
+  cepGo.addEventListener('click', buscarCep);
+  cepClear.addEventListener('click', function(){ cepInput.value = ''; limparCep(); });
 
   /* ---------- Eventos ---------- */
   searchEl.addEventListener('input', renderizar);

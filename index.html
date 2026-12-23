@@ -8,6 +8,10 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+/* aplica o tema salvo antes de desenhar a tela */
+try { if (localStorage.getItem('cds_tema') === 'dark') document.documentElement.setAttribute('data-theme','dark'); } catch(e){}
+</script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap');
 
@@ -2215,6 +2219,49 @@
     .rot-grid{ grid-template-columns: 1fr; }
     .rot-gen-row .rot-btn-primary{ width:100%; }
   }
+
+  /* ===== Modo claro / escuro ===== */
+  .theme-toggle{
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    width:38px; height:38px; border-radius:10px; cursor:pointer; font-size:17px;
+    background:var(--paper); border:1px solid var(--line-strong); color:var(--coffee-soft);
+  }
+  .theme-toggle:hover{ border-color:var(--rose-deep); color:var(--rose-deep); }
+
+  html[data-theme="dark"]{
+    color-scheme: dark;
+    --cream:#1A1514; --cream-deep:#2E2624; --paper:#231D1B;
+    --rose:#C24848; --rose-deep:#F0A3A3; --rose-soft:#5A2C2C; --rose-pale:#382222;
+    --gold:#D7A75C; --gold-soft:#43351E;
+    --coffee:#F3EAE3; --coffee-soft:#CDBDB5; --coffee-faint:#9C8A83;
+    --line:rgba(243,234,227,0.10); --line-strong:rgba(243,234,227,0.18);
+  }
+  html[data-theme="dark"] .btn-new, html[data-theme="dark"] .btn-primary, html[data-theme="dark"] .rot-btn-primary, html[data-theme="dark"] .ped-step-dot.done{ background:#9E2B2B; color:#fff; }
+  html[data-theme="dark"] .rot-btn-primary{ border-color:#9E2B2B; }
+  html[data-theme="dark"] .btn-primary:hover, html[data-theme="dark"] .rot-btn-primary:hover:not(:disabled){ background:#B53535; }
+  html[data-theme="dark"] .ped-step-connector.done{ background:#9E2B2B; }
+  html[data-theme="dark"] .rot-btn-go, html[data-theme="dark"] .rot-btn-go:hover:not(:disabled){ background:#2E6E44; border-color:#2E6E44; }
+  html[data-theme="dark"] .user-avatar, html[data-theme="dark"] .client-avatar, html[data-theme="dark"] .modal-avatar, html[data-theme="dark"] .ped-client-avatar, html[data-theme="dark"] .mapc-pop-warn, html[data-theme="dark"] .rot-point .ti, html[data-theme="dark"] .rot-tag.is-warn, html[data-theme="dark"] .rot-stop-obs, html[data-theme="dark"] .rot-pill.is-salva, html[data-theme="dark"] .rot-banner, html[data-theme="dark"] .action-btn.orders:hover{ color:#EBCB87; }
+  html[data-theme="dark"] .rot-banner, html[data-theme="dark"] .rot-point, html[data-theme="dark"] .rot-pill.is-salva, html[data-theme="dark"] .action-btn.orders:hover{ border-color:#6A5429; }
+  html[data-theme="dark"] .type-pill.pf, html[data-theme="dark"] .prod-margin.good, html[data-theme="dark"] .estq-hist-icon.add, html[data-theme="dark"] .ped-status-select.s4, html[data-theme="dark"] .rot-pill.is-concluida, html[data-theme="dark"] .action-btn.whatsapp:hover, html[data-theme="dark"] .prod-action-btn.wpp:hover, html[data-theme="dark"] .estq-btn.add:hover{ background:#1F3527; color:#8FD6A8; border-color:#35603F; }
+  html[data-theme="dark"] .estq-hist-delta.add, html[data-theme="dark"] .desp-status-toggle.is-pago .desp-status-text, html[data-theme="dark"] .rot-done{ color:#8FD6A8; }
+  html[data-theme="dark"] .rot-stop.is-entregue{ background:#1D2A21; border-color:#35603F; }
+  html[data-theme="dark"] .field.has-error input, html[data-theme="dark"] .field.has-error select, html[data-theme="dark"] .prod-margin.low, html[data-theme="dark"] .estq-hist-icon.remove, html[data-theme="dark"] .rot-banner.is-error, html[data-theme="dark"] .rot-tag.is-bad, html[data-theme="dark"] .action-btn.delete:hover, html[data-theme="dark"] .prod-action-btn.del:hover, html[data-theme="dark"] .estq-btn.remove:hover, html[data-theme="dark"] .rot-ibtn.is-del:hover, html[data-theme="dark"] .rot-btn-danger:hover:not(:disabled){ background:#3D1F1F; color:#FF9C9C; border-color:#7A3A3A; }
+  html[data-theme="dark"] .field-error, html[data-theme="dark"] .estq-stock-num.is-negative, html[data-theme="dark"] .ped-prod-estq.zero, html[data-theme="dark"] .estq-hist-delta.remove, html[data-theme="dark"] .rot-gen-status.is-error, html[data-theme="dark"] .rot-btn-danger{ color:#FF9C9C; }
+  html[data-theme="dark"] .prod-margin.mid, html[data-theme="dark"] .ped-status-select.s1, html[data-theme="dark"] .desp-tipo-pill.pontual{ background:#3D2F15; color:#F0C265; border-color:#6E5526; }
+  html[data-theme="dark"] .estq-stock-num.is-low, html[data-theme="dark"] .ped-prod-estq.low{ color:#F0C265; }
+  html[data-theme="dark"] .ped-status-select.s5{ background:#3F2718; color:#F5A878; border-color:#77472A; }
+  html[data-theme="dark"] .ped-status-select.s0{ background:#222A4A; color:#A9B6FF; border-color:#404C86; }
+  html[data-theme="dark"] .ped-status-select.s2, html[data-theme="dark"] .type-pill.pj{ background:#31244A; color:#CDB0F0; border-color:#553F7A; }
+  html[data-theme="dark"] .ped-status-select.s3, html[data-theme="dark"] .desp-tipo-pill.recorrente, html[data-theme="dark"] .rot-banner.is-info, html[data-theme="dark"] .rot-pill.is-andamento{ background:#14303F; color:#85CDF5; border-color:#2A5975; }
+  html[data-theme="dark"] .leaflet-tile-pane{ filter:invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9); }
+  html[data-theme="dark"] .leaflet-popup-content-wrapper, html[data-theme="dark"] .leaflet-popup-tip, html[data-theme="dark"] .leaflet-bar a, html[data-theme="dark"] .leaflet-control-attribution{ background:var(--paper); color:var(--coffee); }
+  html[data-theme="dark"] .leaflet-bar a, html[data-theme="dark"] .leaflet-tooltip.mapc-tip{ border-color:var(--line-strong); }
+  html[data-theme="dark"] .leaflet-control-attribution a, html[data-theme="dark"] .leaflet-container a.mapc-pop-link{ color:var(--rose-deep); }
+  html[data-theme="dark"] .leaflet-tooltip-top.mapc-tip::before{ border-top-color:var(--paper); }
+  html[data-theme="dark"] #desp-m-pago{ color:#8FD6A8 !important; }
+  html[data-theme="dark"] #desp-m-recorrentes{ color:#85CDF5 !important; }
+  html[data-theme="dark"] .rot-stop-tools .rot-tag[style]{ background:#1F3527 !important; color:#8FD6A8 !important; }
 </style>
 </head>
 <body>
@@ -2328,6 +2375,7 @@
         <h1 id="page-title">Dashboard</h1>
       </div>
       <div class="topbar-actions" id="topbar-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle"><i class="ti ti-moon" aria-hidden="true"></i></button>
         <div class="search-box">
           <i class="ti ti-search" aria-hidden="true"></i>
           <span>Buscar...</span>
@@ -8204,5 +8252,42 @@
 })();
 </script>
 
+
+<!-- ===== Modo claro / escuro ===== -->
+<script>
+(function(){
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+  function escuro(){ return root.getAttribute('data-theme') === 'dark'; }
+
+  /* linhas de grade do gráfico do Dashboard */
+  if (window.Chart) Chart.register({
+    id: 'temaCds',
+    beforeUpdate: function(chart){
+      var cor = escuro() ? 'rgba(243,234,227,0.10)' : 'rgba(62,46,42,0.06)';
+      var s = chart.options.scales || {};
+      if (s.x) s.x.grid.color = cor;
+      if (s.y1) s.y1.grid.color = cor;
+    }
+  });
+
+  function atualizar(){
+    var texto = escuro() ? 'Mudar para modo claro' : 'Mudar para modo escuro';
+    btn.title = texto;
+    btn.setAttribute('aria-label', texto);
+    btn.innerHTML = '<i class="ti ti-' + (escuro() ? 'sun' : 'moon') + '" aria-hidden="true"></i>';
+    if (window.Chart) Object.keys(Chart.instances).forEach(function(k){ Chart.instances[k].update(); });
+  }
+
+  btn.addEventListener('click', function(){
+    if (escuro()) root.removeAttribute('data-theme');
+    else root.setAttribute('data-theme','dark');
+    try { localStorage.setItem('cds_tema', escuro() ? 'dark' : 'light'); } catch(e){}
+    atualizar();
+  });
+
+  atualizar();
+})();
+</script>
 </body>
 </html>
